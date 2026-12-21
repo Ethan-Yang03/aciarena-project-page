@@ -1,6 +1,6 @@
 # ACIArena 实验结果解读短片
 
-`assets/results.webm` 为原创的 40 秒静音动画。视频含中文字幕，采用 VP9 编码，画幅为 1280 × 720，帧率为 24 fps。`assets/poster.png` 是第 2 秒的画面。
+`assets/results.webm` 为原创的 40 秒静音动画。视频含中文字幕，采用 VP9 编码，画幅为 1280 × 720，帧率为 24 fps。`assets/poster.png` 是第 2 秒的画面。在线播放优先使用 `assets/results.mp4`，保留 WebM 备用。
 
 ## 原始素材与数据
 
@@ -27,6 +27,9 @@
 npm install --no-save --no-package-lock playwright
 npx playwright install chromium
 node media-source/render.cjs
+ffmpeg -i assets/results.webm -an -c:v libx264 -pix_fmt yuv420p -profile:v high -level:v 3.1 -crf 19 -preset slow -threads 4 -g 48 -movflags +faststart assets/results.mp4
 ```
+
+最后一行需要 FFmpeg。它将播放器读取的索引放到 MP4 开头，让浏览器可以边加载边播放。已有同名视频时，请先保留所需版本。
 
 已有可用的 Chromium 时，可以将环境变量 `CHROMIUM` 设为其可执行文件的完整路径，跳过下载步骤。生成脚本会替换上述视频和封面。它通过 Chromium WebCodecs 逐帧编码，写入关键帧索引，再打开文件验证画幅、时长和跨章节定位。不同系统的中文字体及编码器版本可能造成细微差别。

@@ -1,5 +1,9 @@
 # ACIArena 中文论文项目页
 
+**[在线打开交互网页](https://ethan-yang03.github.io/aciarena-project-page/)**　·　[体验协作示例](https://ethan-yang03.github.io/aciarena-project-page/#method)　·　[观看 40 秒短片](https://ethan-yang03.github.io/aciarena-project-page/#video)
+
+访客直接打开以上链接即可使用，无需登录 GitHub 或下载文件。点击网页右上角的链接图标，即可复制项目页网址。播放器下方还可以单独复制短片链接。
+
 本项目为深度学习课程的独立解读。原作是 Hengyu An 等人的 [ACIArena: Toward Unified Evaluation for Agent Cascading Injection](https://aclanthology.org/2026.acl-long.457/)，收录于 ACL 2026 主会长文集。原论文作者的代码见 [Greysahy/aciarena](https://github.com/Greysahy/aciarena)。
 
 ## 本地预览
@@ -37,4 +41,4 @@ python data/verify.py --pdf "paper.pdf" --datasets "aciarena/evaluation/datasets
 | media-source/ | Canvas 动画与 WebM 导出脚本 |
 | data/ | 两份论文表格、页面数据及校验脚本 |
 
-页面使用相对路径，可直接作为静态站点。决定公开后，在 GitHub 仓库的 Settings → Pages 选择 Deploy from a branch，使用 main 分支的 / (root) 并保存。以 Pages 显示的实际网址为准。报告和个人信息应始终保存在网站目录以外。
+GitHub Pages 从 main 分支根目录发布。HTML、样式、脚本和媒体文件均使用相对路径。MP4 放在优先播放位置，WebM 作为备用格式。若迁移站点，请同步修改 index.html 中的 canonical 和社交分享地址。

@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ACIArena · 多智能体级联注入统一评测 | ACL 2026</title>
   <meta name="description" content="通过协作动画、原文数据交互图表和短片，读懂 ACIArena 对多智能体系统级联注入的评测。ACL 2026 论文中文导读。">
+  <link rel="canonical" href="https://ethan-yang03.github.io/aciarena-project-page/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ACIArena · 多智能体级联注入统一评测">
+  <meta property="og:description" content="在浏览器里切换智能体的决策路径、探索论文数据，观看 40 秒实验结果短片。">
+  <meta property="og:url" content="https://ethan-yang03.github.io/aciarena-project-page/">
+  <meta property="og:image" content="https://ethan-yang03.github.io/aciarena-project-page/assets/poster.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="charts.css">
@@ -19,9 +26,10 @@
   <div class="wrap bar">
     <a class="brand" href="#overview"><img src="assets/mark.svg" alt="" width="36" height="38">ACIArena</a>
     <nav id="nav" aria-label="页面导航">
-      <a href="#overview" aria-current="location">概览</a><a href="#method">方法解析</a><a href="#results">实验结果</a><a href="#defense">防御评估</a><a href="#video">视频解读</a>
+      <a href="#overview" aria-current="location">概览</a><a href="#method">交互演示</a><a href="#results">实验结果</a><a href="#defense">防御评估</a><a href="#video">视频解读</a>
     </nav>
     <div class="actions">
+      <button class="iconbtn" id="share" data-share="" aria-label="复制项目页链接" title="复制项目页链接"><i data-icon="link"></i></button>
       <button class="iconbtn" id="theme" aria-label="切换至深色模式" title="切换至深色模式"><i data-icon="moon"></i></button>
       <span class="divider"></span>
       <a class="cite" href="#citation"><i data-icon="quote"></i>引用论文</a>
@@ -149,8 +157,17 @@
         <p class="note">原创数据动画 · 论文表 1 · 中文字幕 · 无声</p>
         <div class="chapters"><button data-time="0">00:00　医学问答</button><button data-time="27">00:27　代码生成</button></div>
       </div>
-      <div><video controls playsinline preload="metadata" poster="assets/poster.png" src="assets/results.webm" aria-label="攻击成功率为零，任务就完成了吗？">浏览器未支持 WebM。</video>
-      <a download href="assets/results.webm" class="download"><i data-icon="download"></i>下载短片</a></div>
+      <div>
+        <video controls playsinline muted preload="metadata" poster="assets/poster.png" aria-label="攻击成功率为零，任务就完成了吗？">
+          <source src="assets/results.mp4" type="video/mp4">
+          <source src="assets/results.webm" type="video/webm">
+          <a href="assets/results.mp4">在浏览器中播放短片</a>
+        </video>
+        <div class="film-links">
+          <button data-share="#video"><i data-icon="link"></i>复制短片链接</button>
+          <a href="assets/results.mp4" target="_blank" rel="noopener">单独播放<i data-icon="upRight"></i></a>
+        </div>
+      </div>
     </div>
   </section>
   <section class="block wrap citation" id="citation">
@@ -173,6 +190,7 @@
   </section>
 </main>
 <footer><div class="wrap"><a class="brand" href="#overview"><img src="assets/mark.svg" alt="" width="28" height="30">ACIArena</a><a href="#overview">回到顶部 ↑</a></div></footer>
+<div id="share-status" role="status" aria-live="polite" hidden></div>
 <dialog id="profile" aria-labelledby="profile-title">
   <form method="dialog"><button class="iconbtn" aria-label="关闭"><i data-icon="close"></i></button></form>
   <h3 id="profile-title">作者与单位</h3>

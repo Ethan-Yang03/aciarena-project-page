@@ -1,6 +1,7 @@
 'use strict';
 const $ = selector => document.querySelector(selector);
 const glyphs = {
+  link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.8M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.8"/>',
   moon: '<path d="M20.8 14a9 9 0 0 1-10.9-11A9.2 9.2 0 1 0 20.8 14Z"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
   menu:'<path d="M3 5h18M3 12h18M3 19h18"/>',
@@ -105,8 +106,26 @@ function startMovie(time){
   if(time!=null)movie.currentTime=time;
   movie.play().catch(()=>movie.focus({preventScroll:true}));
 }
-$('.video-link').addEventListener('click',()=>startMovie(0));
+// A shared video link goes directly to the silent, inline player.
+document.querySelectorAll('a[href="#video"]').forEach(link=>link.addEventListener('click',e=>{
+  if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey) startMovie(0);
+}));
+if(location.hash==='#video' && !reduced.matches) startMovie(0);
 document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>startMovie(Number(b.dataset.time)));
+let shareTimer;
+document.querySelectorAll('[data-share]').forEach(button=>button.addEventListener('click',async()=>{
+  const url=$('link[rel="canonical"]').href+button.dataset.share;
+  try {
+    await navigator.clipboard.writeText(url);
+    const toast=$('#share-status');
+    toast.textContent=button.dataset.share?'短片链接已复制':'项目页链接已复制';
+    toast.hidden=false;
+    clearTimeout(shareTimer);
+    shareTimer=setTimeout(()=>toast.hidden=true,2500);
+  } catch {
+    window.prompt('复制下面的网址即可分享',url);
+  }
+}));
 $('#copy').onclick=async()=>{
   const text=$('#bib').textContent;
   let copied=false;
