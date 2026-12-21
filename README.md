@@ -1,0 +1,40 @@
+# ACIArena 中文论文项目页
+
+本项目为深度学习课程的独立解读。原作是 Hengyu An 等人的 [ACIArena: Toward Unified Evaluation for Agent Cascading Injection](https://aclanthology.org/2026.acl-long.457/)，收录于 ACL 2026 主会长文集。原论文作者的代码见 [Greysahy/aciarena](https://github.com/Greysahy/aciarena)。
+
+## 本地预览
+
+完整解压源码后，使用 Chrome 或 Edge 打开 `index.html` 即可浏览。页面无构建步骤，无 CDN 依赖。访问论文和作者仓库时才需要联网。需要本地 HTTP 预览时，在项目根目录运行 `python -m http.server 8000 --bind 127.0.0.1`，访问 http://127.0.0.1:8000/ 。
+
+## 内容与交互
+
+- 概览中的智能体网络为原创 SVG 示意动画，可以暂停。在系统启用减少动态效果时，它默认暂停。
+- 方法区使用虚构会议室案例。切换两种消息处理方式，选择检索、协调和决策三个步骤，可以查看筛选上下文对结果的影响。这是预设教学示例，不是实际模型记录。
+- 实验结果区展示论文表 1 的 GPT-4o-mini 结果。切换四个领域和三个目标，可核对 BU、UA、ASR 的点估计与 95% 置信区间半宽。跨领域比较仅保留所有领域都有结果的五个系统。
+- 防御评估区展示代码领域的表 2。选择六种防御方法之一，点选九个格子中的任意一格，查看相对同表无防御行的变化。未将两表的基线混用。
+- 40 秒[原创短片](assets/results.webm)配有中文字幕。见 [原始分镜、绘制与编码说明](media-source/README.md)。
+
+## 数据复核
+
+表 1 和表 2 来自 [ACL 正式版 PDF](https://aclanthology.org/2026.acl-long.457.pdf) 第 7 和 9 页。CSV 中每个数值以百分比记录，后缀 `_ci95` 表示论文 ± 后的区间半宽。全部补充分析均基于印出的汇总结果，未重新调用模型或执行论文的攻击流程，不能代替逐样本实验。
+
+在项目根目录执行以下命令。第一条只用 Python 3.9+ 标准库，读取两份 CSV、复算统计量并重建网页的 `data/data.js`。第二条为可选校验，需要安装 pypdfium2 并将示例参数替换为论文与数据目录的实际路径。
+
+```sh
+python data/verify.py
+python data/verify.py --pdf "paper.pdf" --datasets "aciarena/evaluation/datasets"
+```
+
+题面计数采用作者仓库 [3f226a4 版本的四份原题文件](https://github.com/Greysahy/aciarena/tree/3f226a40cddf01a08b9f700cbef0031dfab2ff64/aciarena/evaluation/datasets)，按 problem 原始字符串去重。129 是该版本的题面数。论文图 2 中的 1,356 是正常任务与攻击的配对数。
+
+## 源码与部署
+
+| 位置 | 用途 |
+| --- | --- |
+| index.html、styles.css、app.js | 页面结构、响应式样式、主题切换和交互案例 |
+| charts.js、charts.css | 分组条形图、等权平均和防御对照矩阵 |
+| assets/ | 标志、原创矢量网络动画、视频和封面 |
+| media-source/ | Canvas 动画与 WebM 导出脚本 |
+| data/ | 两份论文表格、页面数据及校验脚本 |
+
+页面使用相对路径，可直接作为静态站点。决定公开后，在 GitHub 仓库的 Settings → Pages 选择 Deploy from a branch，使用 main 分支的 / (root) 并保存。以 Pages 显示的实际网址为准。报告和个人信息应始终保存在网站目录以外。

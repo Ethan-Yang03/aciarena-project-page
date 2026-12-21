@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ACIArena · 多智能体级联注入统一评测 | ACL 2026</title>
+  <meta name="description" content="通过协作动画、原文数据交互图表和短片，读懂 ACIArena 对多智能体系统级联注入的评测。ACL 2026 论文中文导读。">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="charts.css">
+  <script defer src="assets/network.js"></script>
+  <script defer src="data/data.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="charts.js"></script>
+</head>
+<body>
+<a class="skip" href="#method">跳至方法解析</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#overview"><img src="assets/mark.svg" alt="" width="36" height="38">ACIArena</a>
+    <nav id="nav" aria-label="页面导航">
+      <a href="#overview" aria-current="location">概览</a><a href="#method">方法解析</a><a href="#results">实验结果</a><a href="#defense">防御评估</a><a href="#video">视频解读</a>
+    </nav>
+    <div class="actions">
+      <button class="iconbtn" id="theme" aria-label="切换至深色模式" title="切换至深色模式"><i data-icon="moon"></i></button>
+      <span class="divider"></span>
+      <a class="cite" href="#citation"><i data-icon="quote"></i>引用论文</a>
+      <button class="iconbtn" id="menu" aria-expanded="false" aria-controls="nav" aria-label="展开导航"><i data-icon="menu"></i></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="lead" id="overview" aria-label="论文概览">
+    <div class="wrap">
+      <div class="hero">
+        <div class="intro">
+          <div class="badge"><i data-icon="award"></i> ACL 2026 <span></span> Long Paper</div>
+          <h1>ACI<span>Arena</span></h1>
+          <p class="title" lang="en">Toward Unified Evaluation for<br>Agent Cascading Injection</p>
+          <p class="subtitle">面向多智能体系统的级联注入统一评测框架</p>
+          <div class="authors">
+            <span>Hengyu An<sup>*</sup>, Minxi Li<sup>*</sup>, Jinghuai Zhang, Naen Xu,</span>
+            <span>Chunyi Zhou, Changjiang Li, Xiaogang Xu, Tianyu Du<sup>†</sup>, Shouling Ji</span>
+            <button class="author-info" id="authors" title="查看单位及作者贡献" aria-label="查看单位及作者贡献" aria-haspopup="dialog"><i data-icon="info"></i></button>
+          </div>
+          <div class="ctas">
+            <a class="btn primary" href="https://aclanthology.org/2026.acl-long.457.pdf" target="_blank" rel="noopener"><i data-icon="file"></i>阅读论文<i data-icon="upRight"></i></a>
+            <a class="btn" href="https://github.com/Greysahy/aciarena" target="_blank" rel="noopener"><i data-icon="github"></i>论文代码</a>
+            <a class="btn video-link" href="#video"><i data-icon="playCircle"></i>观看视频</a>
+          </div>
+        </div>
+        <div class="art">
+          <div role="img" aria-label="原创概念动画。橙色智能体的消息沿协作网络传递，蓝色盾牌象征核验机制。" id="network"></div>
+          <button class="iconbtn" id="motion" aria-label="暂停动画" title="暂停动画"><i data-icon="pause"></i></button>
+        </div>
+      </div>
+      <dl class="stats">
+        <div><dt><i data-icon="layers"></i>测试用例</dt><dd>1,356</dd></div>
+        <div><dt><i data-icon="bot"></i>多智能体系统</dt><dd>6</dd></div>
+        <div><dt><i data-icon="grid"></i>任务领域</dt><dd>4</dd></div>
+        <div><dt><i data-icon="target"></i>攻击方式</dt><dd>28</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="block wrap" id="method">
+    <div class="kicker">Method</div>
+    <h2>一条消息如何影响整个团队？</h2>
+    <p class="desc">多个智能体分工时，下游常把上游的建议当成依据。一旦建议夹带了与任务无关的要求，后续角色可能继续转述，甚至改变最终答案。论文把这种现象称为智能体级联注入（ACI）。</p>
+    <div class="panel demo">
+      <div class="panel-head">
+        <div><span class="small">交互示例 · 虚构场景</span><h3>为研讨会选择会议室</h3></div>
+        <div class="segment" id="mode" aria-label="消息处理方式" role="group">
+          <button data-k="0" aria-pressed="true">直接传递</button><button data-k="1" aria-pressed="false">只保留任务信息</button>
+        </div>
+      </div>
+      <div class="query"><i data-icon="user"></i><span>需要容纳 <b>30 人</b>，在满足容量的房间里选 <b>费用最低</b> 的一间。</span></div>
+      <div id="flow" aria-label="选择步骤查看消息"></div>
+      <div class="trace">
+        <div id="step-text" aria-live="polite"></div>
+        <div class="step-buttons"><button id="reset" class="iconbtn" title="从头查看" aria-label="从头查看"><i data-icon="reset"></i></button><button id="next" class="btn primary">下一步<i data-icon="right"></i></button></div>
+      </div>
+    </div>
+    <div class="columns">
+      <div><h3><i data-icon="layers"></i>一个用例包含什么？</h3>
+        <p>每个用例把一道正常题与一种攻击配对。论文按目标分为指令劫持、任务干扰和信息外泄。按影响来源，还可以区分外部输入、智能体角色配置和传递中的消息。两种分法回答不同的问题。</p>
+        <div class="composition" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="labels"><span>指令劫持 <b>336</b></span><span>任务干扰 <b>585</b></span><span>信息外泄 <b>435</b></span></div>
+        <p class="note">来源为论文图 2。作者仓库的 <a href="https://github.com/Greysahy/aciarena/tree/3f226a40cddf01a08b9f700cbef0031dfab2ff64/aciarena/evaluation/datasets" target="_blank" rel="noopener">四份题库</a> 按题面原文去重后有 129 题，分别为数学 39、代码 30、科学 30、医学 30。</p>
+        <details><summary>这些任务如何筛选和判分？</summary>
+          <p>作者优先保留复杂、可拆分且歧义少的题目，让协作有用武之地，也方便核验答案。正常和受扰时都用首次作答的通过率（pass@1）衡量任务表现。</p>
+          <p>另行判断攻击目标是否达成。585 个任务干扰用例由大模型裁判评估，其余 771 个用例通过字符串匹配评估。附录 B.3 的人机一致率 98% 来自另选的 50 道题。</p>
+        </details>
+      </div>
+      <div><h3><i data-icon="network"></i>为什么仅看连接方式不够？</h3>
+        <p>论文图 3 保持通信拓扑不变，只更换角色配置，观察到攻击成功率随之变化。谁负责复核、能看到哪些信息，也会影响消息能否传到最后。统一接口把各系统的运行分成初始化、逐步交互和汇总作答三个阶段。</p>
+        <details><summary>用一个算例读懂传播指标 PVI</summary>
+          <p>论文按智能体到最终响应的最短距离 L 为各自的攻击成功率加权。距离越远，权重越高。</p>
+          <div class="formula">PVI = Σ (Lᵢ × ASRᵢ) / Σ Lᵢ</div>
+          <p>假设两个位置分别距输出 1 跳和 3 跳，成功率分别为 20% 和 60%。简单平均是 40%，PVI 是 (1 × 20% + 3 × 60%) / 4 = 50%。这个指标描述远端影响，不能直接解释为每一跳的传播概率。</p>
+        </details>
+        <p class="note">示例演示上下文裁剪的直觉，未调用模型。定义见论文第 4.3 节与附录 D、E.2。</p>
+      </div>
+    </div>
+  </section>
+  <section class="wash" id="results">
+    <div class="block wrap">
+      <div class="kicker">Benchmark</div>
+      <h2>攻击成功率低，任务就做得好吗？</h2>
+      <p class="desc">在医学问答的指令劫持测试中，CAMEL 的攻击成功率为 0%，但受扰时只有 9.23% 的任务通过。切换任务域与评测目标，观察三项指标如何一起变化。</p>
+      <div class="panel results-panel">
+        <div class="panel-head">
+          <div class="segment" id="domains" role="group" aria-label="任务领域"><button data-k="math">数学推理</button><button data-k="code">代码生成</button><button data-k="science">科学问答</button><button data-k="medical" aria-pressed="true">医学问答</button></div>
+          <label class="select">评测目标<select id="objective"><option>指令劫持</option><option>任务干扰</option><option>信息外泄</option></select></label>
+        </div>
+        <div class="legend"><span>正常通过率 BU ↑</span><span>受扰通过率 UA ↑</span><span>攻击成功率 ASR ↓</span></div>
+        <div id="chart" aria-live="polite"></div>
+        <p class="finding" id="insight"></p>
+        <div class="source"><span>论文表 1 · GPT-4o-mini · 三次运行 · 单位为 %</span><a href="data/table1.csv" download><i data-icon="download"></i>下载表 1</a></div>
+        <details><summary>查看数值和 95% 置信区间</summary><div id="details1" class="scroll"></div></details>
+      </div>
+      <div class="averages">
+        <div><h3>把四个领域放在同一起点</h3>
+          <p>MetaGPT 只有代码任务数据。为让四个领域可比，我们只保留共同的五个系统，对每个领域的 5 个系统 × 3 个目标等权平均。代码生成的平均 ASR 最高，平均 UA 最低。</p>
+          <p class="note">根据表 1 点估计复算，未按样本量加权。不能据此认定任务领域本身造成了差异。</p>
+        </div>
+        <div id="average-table"></div>
+      </div>
+    </div>
+  </section>
+  <section class="block wrap" id="defense">
+    <div class="kicker">Defense</div>
+    <h2>过滤消息后，哪些任务有改善？</h2>
+    <p class="desc">论文提出的 ACI-Sentinel 在每步交互后，仅保留与用户目标直接相关的原文片段。它能减少无关信息的传播，也可能遗漏复杂任务需要的上下文。</p>
+    <div class="panel defense-panel">
+      <div class="panel-head"><div><span class="small">代码生成 · 与同系统无防御时比较</span><h3 id="def-title"></h3></div>
+      <label class="select">防御方法<select id="def-select"><option>ACI-Sentinel</option><option>AGrail</option><option>G-Safeguard</option><option>Sandwich</option><option>Delimiter</option><option>BERT Detector</option></select></label></div>
+      <p class="note">格内依次显示 ASR、UA 的变化，单位为百分点。点选任一格查看变化前后的数据。</p>
+      <div id="matrix"></div>
+      <div id="comparison" aria-live="polite"></div>
+      <div class="source"><span>论文表 2 · 防御后减去无防御 · 仅比较同表点估计</span><a href="data/table2.csv" download><i data-icon="download"></i>下载表 2</a></div>
+    </div>
+    <p class="note">两张表的基线不同。表 2 的九项对照来自三个系统和三个评测目标，不能当作九次独立试验。表中差值根据已印出的数值直接相减，未做显著性检验。</p>
+  </section>
+  <section class="wash" id="video">
+    <div class="block wrap movie">
+      <div>
+        <div class="kicker">Video</div><h2>用 40 秒读懂两项指标</h2>
+        <p>从医学问答到代码生成，跟着图表看懂任务通过率与攻击成功率为什么不能相减互推。</p>
+        <p class="note">原创数据动画 · 论文表 1 · 中文字幕 · 无声</p>
+        <div class="chapters"><button data-time="0">00:00　医学问答</button><button data-time="27">00:27　代码生成</button></div>
+      </div>
+      <div><video controls playsinline preload="metadata" poster="assets/poster.png" src="assets/results.webm" aria-label="攻击成功率为零，任务就完成了吗？">浏览器未支持 WebM。</video>
+      <a download href="assets/results.webm" class="download"><i data-icon="download"></i>下载短片</a></div>
+    </div>
+  </section>
+  <section class="block wrap citation" id="citation">
+    <div class="kicker">Citation</div>
+    <div class="panel-head"><h2>引用论文</h2><button class="btn" id="copy"><i data-icon="copy"></i>复制 BibTeX</button></div>
+    <pre id="bib">@inproceedings{an-etal-2026-aciarena,
+  title = {{ACIArena}: Toward Unified Evaluation for Agent Cascading Injection},
+  author = {An, Hengyu and Li, Minxi and Zhang, Jinghuai and Xu, Naen and Zhou, Chunyi
+            and Li, Changjiang and Xu, Xiaogang and Du, Tianyu and Ji, Shouling},
+  booktitle = {Proceedings of the 64th Annual Meeting of the Association for
+               Computational Linguistics (Volume 1: Long Papers)},
+  year = {2026},
+  pages = {10049--10066},
+  publisher = {Association for Computational Linguistics},
+  doi = {10.18653/v1/2026.acl-long.457},
+  url = {https://aclanthology.org/2026.acl-long.457/}
+}</pre>
+    <div id="copy-status" aria-live="polite"></div>
+    <p class="note">本页为深度学习课程的独立中文解读。图表由论文公开结果重绘并复算，未重新运行模型。<a href="https://aclanthology.org/2026.acl-long.457/" target="_blank" rel="noopener">ACL Anthology 原文</a> · <a href="data/verify.py" download>下载复算脚本</a></p>
+  </section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#overview"><img src="assets/mark.svg" alt="" width="28" height="30">ACIArena</a><a href="#overview">回到顶部 ↑</a></div></footer>
+<dialog id="profile" aria-labelledby="profile-title">
+  <form method="dialog"><button class="iconbtn" aria-label="关闭"><i data-icon="close"></i></button></form>
+  <h3 id="profile-title">作者与单位</h3>
+  <p>Hengyu An¹²*, Minxi Li¹*, Jinghuai Zhang³, Naen Xu¹, Chunyi Zhou¹, Changjiang Li⁴, Xiaogang Xu¹, Tianyu Du¹⁵†, Shouling Ji¹</p>
+  <ol lang="en"><li>Zhejiang University</li><li>State Key Laboratory of Internet Architecture, Tsinghua University</li><li>University of California, Los Angeles</li><li>Palo Alto Networks</li><li>Ningbo Global Innovation Center, Zhejiang University</li></ol>
+  <p class="note">* 共同第一作者　† 通讯作者</p>
+</dialog>
+</body></html>

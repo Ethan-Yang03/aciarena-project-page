@@ -1,0 +1,220 @@
+/* 结果图使用固定的 0 到 100 轴，所有任务域共用这一尺度。 */
+#chart, #details1, #average-table, #matrix, #comparison {
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  color: var(--ink);
+}
+#chart {
+  --system-w: 148px;
+  --metric-w: 36px;
+  --value-w: 58px;
+  margin: 24px 0 16px;
+}
+#chart .bar-axis {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 var(--value-w) 5px calc(var(--system-w) + var(--metric-w));
+  font-size: 12px;
+  color: var(--muted);
+}
+#chart .bar-axis span {
+  display: flex;
+  justify-content: center;
+  width: 0;
+}
+#chart .bar-group {
+  display: grid;
+  grid-template-columns: var(--system-w) minmax(0, 1fr);
+  padding-right: var(--value-w);
+  align-items: center;
+}
+#chart .bar-group strong, #matrix strong { font-size: 14px; font-weight: 600; }
+#chart .bar-group + .bar-group { border-top: 1px solid var(--line); }
+#chart .bar-set {
+  display: grid;
+  gap: 11px;
+  margin-left: var(--metric-w);
+  padding: 14px 0;
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+  background-size: 25% 100%;
+  box-shadow: 1px 0 var(--line);
+}
+#chart .bar-track {
+  height: 9px;
+  position: relative;
+  background: color-mix(in srgb, var(--line) 27%, transparent);
+}
+#chart .bar-track span, #chart .bar-fill b {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  line-height: 1.2;
+}
+#chart .bar-track span {
+  right: calc(100% + 10px);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
+#chart .bar-fill {
+  height: 100%;
+  position: relative;
+  border-radius: 0 4px 4px 0;
+  background: #9eb0d3;
+}
+#chart .bar-track:nth-child(2) .bar-fill { background: #475ef4; }
+#chart .bar-track:nth-child(3) .bar-fill { background: #f77551; }
+#chart .bar-fill b {
+  left: calc(100% + 7px);
+  font-size: 12px;
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #chart .bar-fill { animation: bars-in .32s ease-out; }
+  @keyframes bars-in { from { width: 0; } }
+}
+#average-table {
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  align-self: center;
+  background: var(--surface);
+}
+#average-table th, #average-table td { padding: 12px 18px; }
+#average-table tbody tr:nth-child(2) { color: var(--blue); background: var(--pale); }
+#average-table tbody tr:nth-child(2) > * { color: inherit; font-weight: 650; }
+:is(#details1, #average-table, #comparison) table { margin: 0; min-width: 0; }
+:is(#details1, #average-table, #comparison) :is(th, td):not(:first-child) { text-align: right; }
+:is(#details1, #average-table, #comparison) tbody th { font-weight: 600; color: var(--ink); }
+:is(#details1, #comparison) td { white-space: nowrap; }
+:is(#details1, #comparison) td small { color: var(--muted); font-size: .92em; }
+#details1 { margin-top: 16px; }
+
+/* 色彩辅助判断方向，两项指标各自标有正负号。 */
+#defense {
+  --gain: #08715e;
+  --loss: #b64320;
+}
+html[data-theme="dark"] #defense {
+  --gain: #70dfbf;
+  --loss: #ffac92;
+}
+#matrix {
+  --row-label: 136px;
+  --space: 10px;
+  margin: 20px 0;
+}
+#matrix .delta-header, #matrix .delta-row {
+  display: grid;
+  grid-template-columns: var(--row-label) repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--space);
+}
+#matrix .delta-row { margin-top: var(--space); }
+#matrix .delta-header {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+#matrix .delta-header span:first-child { grid-column: 2; }
+#matrix .delta-cell {
+  --tone: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 14px 0;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 18px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--soft);
+  background: color-mix(in srgb, var(--tone) 8%, var(--surface));
+  cursor: pointer;
+  transition: box-shadow .16s, border-color .16s;
+}
+#matrix .both-up { --tone: var(--gain); }
+#matrix .both-down { --tone: var(--loss); }
+#matrix .delta-cell:hover { border-color: var(--blue); }
+#matrix .delta-cell[aria-pressed="true"] {
+  border-color: var(--blue);
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+#matrix .delta-cell:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+#matrix .delta-cell span {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  width: 6.2em;
+}
+#matrix .delta-cell small { color: var(--muted); font-size: 12px; font-weight: 500; }
+#matrix .delta-cell b { font-weight: 650; }
+#defense .gain { color: var(--gain); }
+#defense .loss { color: var(--loss); }
+#defense .flat { color: var(--muted); }
+#comparison {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+#comparison .detail-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+#comparison .detail-heading strong { font-size: 17px; }
+#comparison .detail-heading span { color: var(--muted); font-size: 13px; }
+#comparison thead span { white-space: nowrap; }
+
+@media (max-width: 820px) {
+  #chart { --system-w: 126px; --value-w: 52px; }
+  #chart .bar-group strong, #matrix strong { font-size: 13px; }
+  #matrix { --row-label: 94px; --space: 8px; }
+  #matrix .delta-cell { font-size: 16px; }
+  #average-table th, #average-table td { padding: 11px; }
+  :is(#details1, #comparison) :is(th, td) { padding: 10px 5px; font-size: 13px; }
+}
+@media (max-width: 650px) {
+  #chart { --system-w: 0px; --metric-w: 32px; --value-w: 50px; }
+  #chart .bar-group { display: block; padding-block: 10px; }
+  #chart .bar-group strong { display: block; }
+  #chart .bar-set { padding: 5px 0; margin-top: 5px; }
+  #chart .bar-track span { right: calc(100% + 7px); }
+  #chart .bar-fill b { left: calc(100% + 5px); }
+  #domains { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+  #domains button { padding-inline: 2px; font-size: 13px; }
+  #matrix .delta-header, #matrix .delta-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #matrix .delta-header span:first-child { grid-column: 1; }
+  #matrix .delta-header { font-size: 13px; }
+  #matrix .delta-row strong { grid-column: 1 / -1; }
+  #matrix .delta-row { margin-top: 14px; }
+  #matrix .delta-cell { font-size: 15px; }
+  :is(#details1, #comparison) td small { display: block; }
+  :is(#details1, #comparison) td span { font-weight: 600; }
+  #comparison thead span { display: block; font-size: 11px; }
+}
+@media (max-width: 450px) {
+  #matrix { --space: 6px; }
+  #matrix .delta-cell { padding: 9px 0; gap: 7px; border-radius: 9px; }
+  #matrix .delta-cell span { width: auto; align-items: center; flex-direction: column; gap: 1px; }
+  #matrix .delta-cell small { font-size: 11px; }
+  #comparison .detail-heading span { font-size: 12px; }
+  :is(#details1, #comparison) :is(th, td) { padding: 9px 2px; font-size: 12px; }
+  #details1 tbody th { max-width: 84px; overflow-wrap: anywhere; }
+  #average-table th, #average-table td { padding: 10px 6px; font-size: 13px; }
+}
+@media (max-width: 370px) {
+  #domains { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #comparison thead span { font-size: 10px; }
+}
+@media (forced-colors: active) {
+  #matrix .delta-cell[aria-pressed="true"] { outline: 2px solid Highlight; }
+  #chart .bar-fill { background: CanvasText !important; }
+}
