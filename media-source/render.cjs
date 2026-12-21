@@ -2,11 +2,27 @@
 // 用 WebCodecs 编码，不依赖屏幕录制速度。视频按 24 fps 逐帧生成。
 const fs = require('node:fs');
 const path = require('node:path');
+const {execFileSync} = require('node:child_process');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
 const url = file => pathToFileURL(file).href;
 const out = path.join(__dirname, '../assets');
 const fps = 24;
+
+// The browser supplies VP9 video. Both final formats use the same 40 s narration master.
+function publish(video,seconds){
+  const narration = path.join(__dirname,'narration.wav');
+  const encode = (args,name) => execFileSync(process.env.FFMPEG || 'ffmpeg',[
+    '-hide_banner','-loglevel','error','-nostdin','-y','-i','pipe:0','-i',narration,
+    '-map','0:v:0','-map','1:a:0','-t',String(seconds),'-ar','48000',
+    '-metadata:s:a:0','language=zho','-b:a','96k',...args,path.join(out,name)
+  ],{input:video,stdio:['pipe','inherit','inherit']});
+  encode(['-c:v','copy','-c:a','libopus'],'results.webm');
+  encode(['-vf','scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p',
+    '-c:v','libx264','-crf','17','-preset','medium','-threads','4','-g','48',
+    '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv',
+    '-force_key_frames','0,5,11,19,27,34','-c:a','aac','-movflags','+faststart'],'results.mp4');
+}
 
 function uint(n) {
   const bytes = [];
@@ -105,7 +121,7 @@ async function main() {
     if(frames.length !== fps * seconds) throw new Error('视频帧数不符');
     const video = mux(frames, seconds);
     const file = path.join(out, 'results.webm');
-    fs.writeFileSync(file, video);
+    publish(video, seconds);
 
     // 实际载入文件，检查时长、尺寸及播放时的跨章节跳转。
     const stats = await page.evaluate(async url => {
@@ -125,9 +141,9 @@ async function main() {
       }
       return {width:v.videoWidth,height:v.videoHeight, duration:v.duration,positions};
     },url(file));
-    if(stats.duration !== seconds || stats.width !== 1280 || stats.height !== 720)
+    if(Math.abs(stats.duration-seconds)>1/fps || stats.width !== 1280 || stats.height !== 720)
       throw new Error(JSON.stringify(stats));
-    console.log({file, size:video.length, frames:frames.length, ...stats});
+    console.log({file, size:fs.statSync(file).size, frames:frames.length, ...stats});
   } finally {
     await browser.close();
   }

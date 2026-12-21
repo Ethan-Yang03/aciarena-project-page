@@ -78,12 +78,41 @@ function startMovie(time){
   if(time!=null)movie.currentTime=time;
   movie.play().catch(()=>movie.focus({preventScroll:true}));
 }
-// A shared video link goes directly to the silent, inline player.
+// The inline player starts muted. Narration is opt-in, including on a shared link.
 document.querySelectorAll('a[href="#video"]').forEach(link=>link.addEventListener('click',e=>{
   if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey) startMovie(0);
 }));
-if(location.hash==='#video' && !reduced.matches) startMovie(0);
-document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>startMovie(Number(b.dataset.time)));
+if(location.hash==='#video'){
+  if(!reduced.matches)startMovie(0);
+  window.addEventListener('pageshow',e=>{
+    if(!e.persisted && location.hash==='#video')$('#video').scrollIntoView({behavior:'instant'});
+  },{once:true});
+}
+const chapterButtons=[...document.querySelectorAll('[data-time]')];
+function highlightChapter(){
+  const current=chapterButtons.filter(b=>Number(b.dataset.time)<=movie.currentTime).pop();
+  chapterButtons.forEach(b=>{
+    if(b===current)b.setAttribute('aria-current','time');
+    else b.removeAttribute('aria-current');
+  });
+}
+function playVisible(time){
+  startMovie(time);
+  const bounds=movie.getBoundingClientRect();
+  const top=$('header').offsetHeight;
+  // On a short screen a chapter button can be visible while the picture is above the header.
+  if(bounds.top<top || bounds.bottom>innerHeight){
+    movie.scrollIntoView({behavior:'instant',block:'start'});
+  }
+}
+chapterButtons.forEach(b=>b.onclick=()=>playVisible(Number(b.dataset.time)));
+movie.addEventListener('timeupdate',highlightChapter);
+movie.addEventListener('seeked',highlightChapter);
+highlightChapter();
+$('#listen').onclick=()=>{
+  movie.muted=false;
+  playVisible(0);
+};
 let shareTimer;
 document.querySelectorAll('[data-share]').forEach(button=>button.addEventListener('click',async()=>{
   const url=$('link[rel="canonical"]').href+button.dataset.share;

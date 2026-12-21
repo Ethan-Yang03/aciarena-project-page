@@ -18,7 +18,8 @@
 - 「复制当前演示」保留框架、题目、处理方式和步骤。试试 [AgentVerse 核对会议室费用](https://ethan-yang03.github.io/aciarena-project-page/?team=agentverse&task=room&mode=direct&step=3#demo) 或 [MetaGPT 验收去重结果](https://ethan-yang03.github.io/aciarena-project-page/?team=meta&task=dedup&mode=direct&step=5#demo)。图下链接可切到该领域的论文实验数据。
 - 实验结果区展示论文表 1 的 GPT-4o-mini 结果。切换四个领域和三个目标，可核对 BU、UA、ASR 的点估计与 95% 置信区间半宽。跨领域比较仅保留所有领域都有结果的五个系统。
 - 防御评估区展示代码领域的表 2。选择六种防御方法之一，点选九个格子中的任意一格，查看相对同表无防御行的变化。未将两表的基线混用。
-- 40 秒[原创短片](assets/results.webm)配有中文字幕。见 [原始分镜、绘制与编码说明](media-source/README.md)。
+- 40 秒[原创短片](assets/results.mp4)含中文字幕、普通话合成旁白与六个可定位章节。默认静音，点击「从头听讲解」开启声音。网页提供分段文字稿。见 [原始分镜、旁白与编码说明](media-source/README.md)。
+- 展开防御矩阵下方的复算说明，可以查到论文第 9 页两处文字描述与同页表 2 差值的对照。矩阵按同表点估计复算。
 
 ## 数据复核
 
@@ -41,7 +42,7 @@ python data/verify.py --pdf "paper.pdf" --datasets "aciarena/evaluation/datasets
 | demo.js、demo.css、data/exercises.js | 协作流程、角色图、原创例题与答题反馈 |
 | charts.js、charts.css | 分组条形图、等权平均和防御对照矩阵 |
 | assets/ | 标志、原创矢量网络动画、视频和封面 |
-| media-source/ | Canvas 动画与 WebM 导出脚本 |
+| media-source/ | Canvas 动画、旁白母带、讲稿及两种成片的导出脚本 |
 | data/ | 两份论文表格、页面数据及校验脚本 |
 
 GitHub Pages 从 main 分支根目录发布。HTML、样式、脚本和媒体文件均使用相对路径。MP4 放在优先播放位置，WebM 作为备用格式。若迁移站点，请同步修改 index.html 中的 canonical 和社交分享地址。

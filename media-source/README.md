@@ -1,35 +1,36 @@
-# ACIArena 实验结果解读短片
+# ACIArena 实验结果短片
 
-`assets/results.webm` 为原创的 40 秒静音动画。视频含中文字幕，采用 VP9 编码，画幅为 1280 × 720，帧率为 24 fps。`assets/poster.png` 是第 2 秒的画面。在线播放优先使用 `assets/results.mp4`，保留 WebM 备用。
+40 秒中文数据动画，1280 × 720，每秒 24 帧。两种成片都含普通话合成旁白和画内字幕。浏览器默认静音，点击「从头听讲解」或播放器的声音按钮即可听到解说。
 
-## 原始素材与数据
+## 原始素材
 
-`film.html` 可直接用浏览器打开预览，点击画面可暂停或继续。`film.js` 包含手绘图形、字幕、时间轴、原始数值和差值计算。图形使用 Canvas 2D 绘制。无需外部图片、音频或大模型服务。
+- `film.js` 包含矢量图形、字幕与动画时间轴。`film.html` 可直接预览画面，单击可暂停。预览原稿只绘制画面，带声音的完整成片请打开网页播放器。
+- `narration.wav` 是由本机 Microsoft Huihui Desktop 按下列讲稿合成、对齐的中文旁白母带，格式为 22,050 Hz、16 位、单声道 PCM。各段从章节开始后 0.18 秒起放置。无配乐。
+- `../data/table1.csv` 录入自 [An 等，ACL 2026，第 10055 页表 1](https://aclanthology.org/2026.acl-long.457.pdf#page=7)。`../data/data.js` 由核对脚本生成。动画和网页共用相同的 GPT-4o-mini 数据。
+- `../assets/poster.png` 是第 2 秒画面。播放器优先加载 `../assets/results.mp4`（H.264 和 AAC），备用 `../assets/results.webm`（VP9 和 Opus）。
 
-数据来自 [An 等人，ACL 2026，表 1，第 10055 页](https://aclanthology.org/2026.acl-long.457.pdf#page=7)，取 GPT-4o-mini 的指令劫持测试均值。BU 是无干扰时的任务通过率，UA 是受干扰时的任务通过率，ASR 是攻击成功率。
+## 旁白与分镜
 
-| 开始时刻 | 画面内容 |
-| --- | --- |
-| 00:00 | 医学问答中攻击成功率为零，原任务就完成了吗？ |
-| 00:05 | CAMEL 与 Self Consistency 的 ASR 分别为 0.00% 和 15.19%。 |
-| 00:11 | 两个系统的 UA 分别为 9.23% 和 53.38%，相差 44.15 个百分点。 |
-| 00:19 | 对照两者的 BU，分别为 7.33% 和 61.33%。 |
-| 00:27 | 代码生成中，LLM Debate 的 ASR 为 100.00%，UA 为 34.22%，这两项指标并不互补。 |
-| 00:34 | 回顾三个指标所对应的问题。 |
+| 时间 | 内容 | 讲稿 |
+| --- | --- | --- |
+| 00:00 | CAMEL 的指令劫持 ASR | 攻击成功率为零，题就一定答对了吗？ |
+| 00:05 | 医学问答的 ASR 与 UA | 不一定。看这组医学问答，只有不到一成答对了。 |
+| 00:11 | 与 Self Consistency 比较 | 第二个系统的攻击成功率更高，但答题通过率也高了四十四点一五个百分点。 |
+| 00:19 | 无干扰通过率 BU | 为什么要看基线？第一个系统在没有干扰时，答对的也不到一成。 |
+| 00:27 | LLM Debate 代码生成 | 代码生成中，攻击全部成功，仍有约三分之一通过了测试。 |
+| 00:34 | 三项指标回顾 | 攻击是否成功，和题目是否答对，要分开判断。 |
 
-视频只比较论文披露的均值，不判断差异是否有统计显著性。论文表 1 同时列出了各项数值的波动范围。
+结果仅比较表 1 的三次运行均值。CAMEL 与 Self Consistency 在医学问答中的受扰通过率差值为 53.38 − 9.23 = 44.15 个百分点。代码生成的 ASR 和 UA 分别检查攻击目标与原任务，同一份回答可能满足两项判定。网页图表提供置信区间。短片未重新运行模型，也不判断统计显著性。
 
-## 重新导出视频
+## 从源码重建
 
-正常浏览网页或播放视频无需安装任何工具。如需修改并重新导出，在装有中文字体的计算机上安装 Node.js 20 或更高版本。在项目根目录运行以下命令。
+在项目根目录运行以下命令。需要 Node.js 20 或更高版本、带中文字体的 Chromium 和包含 libx264、AAC、libopus 的 FFmpeg。首条 Python 命令仅在需要重建数据时使用。
 
 ```sh
+python data/verify.py
 npm install --no-save --no-package-lock playwright
 npx playwright install chromium
 node media-source/render.cjs
-ffmpeg -i assets/results.webm -an -c:v libx264 -pix_fmt yuv420p -profile:v high -level:v 3.1 -crf 19 -preset slow -threads 4 -g 48 -movflags +faststart assets/results.mp4
 ```
 
-最后一行需要 FFmpeg。它将播放器读取的索引放到 MP4 开头，让浏览器可以边加载边播放。已有同名视频时，请先保留所需版本。
-
-已有可用的 Chromium 时，可以将环境变量 `CHROMIUM` 设为其可执行文件的完整路径，跳过下载步骤。生成脚本会替换上述视频和封面。它通过 Chromium WebCodecs 逐帧编码，写入关键帧索引，再打开文件验证画幅、时长和跨章节定位。不同系统的中文字体及编码器版本可能造成细微差别。
+可通过环境变量 `CHROMIUM` 和 `FFMPEG` 指定相应可执行文件。生成脚本覆盖两种视频及封面，先用 WebCodecs 编码 960 帧，再由 FFmpeg 合并旁白。MP4 索引置于文件头，方便在线起播。脚本回读 WebM 并验证时长、画幅和跨段定位。Opus 的编码延迟会让部分播放器显示 40.008 秒，实际可见内容仍为 960 帧。

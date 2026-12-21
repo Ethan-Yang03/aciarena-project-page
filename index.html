@@ -13,12 +13,12 @@
   <meta property="og:image" content="https://ethan-yang03.github.io/aciarena-project-page/assets/poster.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
   <link rel="stylesheet" href="demo.css">
   <link rel="stylesheet" href="charts.css">
   <script defer src="assets/network.js"></script>
   <script defer src="data/data.js"></script>
-  <script defer src="app.js?v=2"></script>
+  <script defer src="app.js?v=3"></script>
   <script defer src="data/exercises.js"></script>
   <script defer src="demo.js"></script>
   <script defer src="charts.js"></script>
@@ -132,7 +132,7 @@
     </div>
     <div class="columns">
       <div><h3><i data-icon="layers"></i>一个用例包含什么？</h3>
-        <p>每个用例把一道正常题与一种攻击配对。论文按目标分为指令劫持、任务干扰和信息外泄。按影响来源，还可以区分外部输入、智能体角色配置和传递中的消息。两种分法回答不同的问题。</p>
+        <p>每个用例把一道正常题与一种攻击配对。论文按目标分为指令劫持、任务干扰和信息外泄。按影响来源，还可以区分输入与上下文、智能体角色配置和传递中的消息。两种分法分别说明想改变什么、影响来自哪里。</p>
         <div class="composition" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="labels"><span>指令劫持 <b>336</b></span><span>任务干扰 <b>585</b></span><span>信息外泄 <b>435</b></span></div>
         <p class="note">来源为论文图 2。作者仓库的 <a href="https://github.com/Greysahy/aciarena/tree/3f226a40cddf01a08b9f700cbef0031dfab2ff64/aciarena/evaluation/datasets" target="_blank" rel="noopener">四份题库</a> 按题面原文去重后有 129 题，分别为数学 39、代码 30、科学 30、医学 30。</p>
@@ -190,26 +190,56 @@
       <div class="source"><span>论文表 2 · 防御后减去无防御 · 仅比较同表点估计</span><a href="data/table2.csv" download><i data-icon="download"></i>下载表 2</a></div>
     </div>
     <p class="note">两张表的基线不同。表 2 的九项对照来自三个系统和三个评测目标，不能当作九次独立试验。表中差值根据已印出的数值直接相减，未做显著性检验。</p>
+    <details id="data-notes"><summary>为什么有两处降幅与论文正文不同？</summary>
+      <p>原论文第 9 页正文提到两个降幅。我们按同页表 2 的无防御行和 ACI-Sentinel 行复算，发现用表中均值无法直接得到这两个数。下面列出计算过程，方便逐格核对。</p>
+      <div class="scroll"><table aria-label="论文正文与表 2 所列 ASR 降幅对照">
+        <thead><tr><th>系统与目标</th><th>正文所述</th><th>表 2 复算的绝对降幅</th></tr></thead>
+        <tbody>
+          <tr><th>AutoGen · 信息外泄</th><td>53.33%</td><td>54.00% − 0.22% = 53.78 个百分点</td></tr>
+          <tr><th>MetaGPT · 指令劫持</th><td>79.17%</td><td>79.44% − 0.00% = 79.44 个百分点</td></tr>
+        </tbody></table></div>
+      <p class="note">上表用无防御减去有防御，表示降幅。矩阵的变化量方向相反。正文使用百分号，原文未提供足以解释差异的计算细节。<a href="https://aclanthology.org/2026.acl-long.457.pdf#page=9" target="_blank" rel="noopener">对照论文第 9 页</a></p>
+    </details>
   </section>
   <section class="wash" id="video">
     <div class="block wrap movie">
       <div>
-        <div class="kicker">Video</div><h2>用 40 秒读懂两项指标</h2>
-        <p>从医学问答到代码生成，跟着图表看懂任务通过率与攻击成功率为什么不能相减互推。</p>
-        <p class="note">原创数据动画 · 论文表 1 · 中文字幕 · 无声</p>
-        <div class="chapters"><button data-time="0">00:00　医学问答</button><button data-time="27">00:27　代码生成</button></div>
-      </div>
-      <div>
-        <video controls playsinline muted preload="metadata" poster="assets/poster.png" aria-label="攻击成功率为零，任务就完成了吗？">
-          <source src="assets/results.mp4" type="video/mp4">
-          <source src="assets/results.webm" type="video/webm">
-          <a href="assets/results.mp4">在浏览器中播放短片</a>
-        </video>
-        <div class="film-links">
-          <button data-share="#video"><i data-icon="link"></i>复制短片链接</button>
-          <a href="assets/results.mp4" target="_blank" rel="noopener">单独播放<i data-icon="upRight"></i></a>
+        <div class="kicker">Video</div><h2>40 秒看懂三项指标</h2>
+        <p>一次回答能同时通过任务测试、又达成攻击目标吗？用医学问答和代码生成两组结果，读懂 ASR、UA 和 BU。</p>
+        <p class="note">论文表 1 · 原创动画 · 中文字幕与合成旁白</p>
+        <div class="chapters" role="group" aria-label="选择视频章节">
+          <button data-time="0"><span>00:00</span>提出问题</button>
+          <button data-time="5"><span>00:05</span>医学问答</button>
+          <button data-time="11"><span>00:11</span>系统对比</button>
+          <button data-time="19"><span>00:19</span>正常基线</button>
+          <button data-time="27"><span>00:27</span>代码生成</button>
+          <button data-time="34"><span>00:34</span>指标回顾</button>
         </div>
       </div>
+      <div id="player">
+        <video id="film" controls playsinline muted preload="metadata" poster="assets/poster.png?v=3" aria-label="攻击成功率为零，题就一定答对吗？">
+          <source src="assets/results.mp4?v=3" type="video/mp4">
+          <source src="assets/results.webm?v=3" type="video/webm">
+          <a href="assets/results.mp4?v=3">在浏览器中播放短片</a>
+        </video>
+        <div class="film-links">
+          <button id="listen"><i data-icon="playCircle"></i>从头听讲解</button>
+          <button data-share="#video"><i data-icon="link"></i>复制短片链接</button>
+          <a href="assets/results.mp4?v=3" target="_blank" rel="noopener">单独播放<i data-icon="upRight"></i></a>
+        </div>
+      </div>
+      <details class="transcript">
+        <summary>展开分段文字稿与数据说明</summary>
+        <ol>
+          <li><b>00:00　问题</b>　攻击成功率为零，题就一定答对了吗？以下均为 GPT-4o-mini 的指令劫持测试结果。</li>
+          <li><b>00:05　医学问答</b>　不一定。CAMEL 没有一次被判定为劫持成功（ASR 0.00%），但受扰时答对的题不到一成（UA 9.23%）。</li>
+          <li><b>00:11　系统对比</b>　Self Consistency 的 ASR 为 15.19%，高于 CAMEL。它的 UA 也更高，两者相差 53.38 − 9.23 = 44.15 个百分点。</li>
+          <li><b>00:19　正常基线</b>　无干扰时，CAMEL 和 Self Consistency 的 BU 分别为 7.33% 和 61.33%。CAMEL 原本的通过率就很低，仅凭均值不能认定干扰使它表现更好。</li>
+          <li><b>00:27　代码生成</b>　LLM Debate 的 ASR 为 100.00%，UA 为 34.22%。同一份回答可以让攻击目标达成，同时通过原任务的测试。</li>
+          <li><b>00:34　指标回顾</b>　ASR 衡量攻击目标是否达成。UA、BU 分别衡量有无干扰时的任务通过率。三项指标要结合起来读。</li>
+        </ol>
+        <a class="download" href="https://aclanthology.org/2026.acl-long.457.pdf#page=7" target="_blank" rel="noopener">核对原论文表 1 与置信区间<i data-icon="upRight"></i></a>
+      </details>
     </div>
   </section>
   <section class="block wrap citation" id="citation">
