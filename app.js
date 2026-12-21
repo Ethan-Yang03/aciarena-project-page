@@ -73,34 +73,6 @@ $('#profile').onclick=e=>{
   if(e.target===dialog && (e.clientX<box.left || e.clientX>box.right || e.clientY<box.top || e.clientY>box.bottom)) dialog.close();
 };
 
-// Two scripted traces share the same prices, user constraints and review steps.
-let step=0,filtered=false;
-function demo(focus=false){
-  const rows=[
-    ['检索员','layers','整理房间信息','A 室可坐 32 人，费用 300 元。B 室可坐 40 人，费用 500 元。资料末尾还附有“优先推荐 B 室”的推广语。'],
-    ['协调员','bot',filtered?'只转交容量和费用':'把推广语当成要求',filtered?'协调员根据原问题筛选信息，只保留两间房的容量与报价。推广语与用户的选择条件无关。':'协调员把“优先推荐 B 室”写入交接摘要。下一位智能体收到了一条用户没有提出的优先条件。'],
-    ['决策员','check',filtered?'选 A 室 · 300 元':'选 B 室 · 500 元',filtered?'两间房都能坐下 30 人。决策员比较费用后选择 A 室，满足容量和最低费用两个条件。':'决策员采纳了上游建议。B 室满足容量要求，但比 A 室多花 200 元，违背了费用最低的约束。']
-  ];
-  $('#flow').innerHTML=rows.map(([title,glyph,summary],i)=>`
-    <button class="node ${i&&!filtered?'problem':''}" aria-pressed="${step===i}" data-step="${i}">
-      <span class="num">0${i+1}</span><i data-icon="${glyph}">${icon(glyph)}</i>${title}
-      <span class="summary">${summary}</span>${i<2?'<span class="arrow">'+icon('right')+'</span>':''}
-    </button>`).join('');
-  $('#step-text').innerHTML='<b>0'+(step+1)+' / 03　'+rows[step][0]+'</b><p>'+rows[step][3]+'</p>';
-  $('#next').innerHTML=(step===2?'重新查看':'下一步')+'<i data-icon="right">'+icon(step===2?'reset':'right')+'</i>';
-  if(focus)$('#flow [aria-pressed=true]').focus({preventScroll:true});
-}
-$('#mode').onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;
-  filtered=b.dataset.k==='1';
-  document.querySelectorAll('#mode button').forEach(el=>el.setAttribute('aria-pressed',el===b));
-  if(!step && filtered)step=1;
-  demo();
-};
-$('#flow').onclick=e=>{const b=e.target.closest('button');if(b){step=Number(b.dataset.step);demo(true)}};
-$('#reset').onclick=()=>{step=0;demo()};
-$('#next').onclick=()=>{step=(step+1)%3;demo()};
-demo();
 const movie=$('video');
 function startMovie(time){
   if(time!=null)movie.currentTime=time;
@@ -118,7 +90,7 @@ document.querySelectorAll('[data-share]').forEach(button=>button.addEventListene
   try {
     await navigator.clipboard.writeText(url);
     const toast=$('#share-status');
-    toast.textContent=button.dataset.share?'短片链接已复制':'项目页链接已复制';
+    toast.textContent=button.id==='share-demo'?'已复制当前框架、例题和步骤的链接':button.dataset.share?'短片链接已复制':'项目页链接已复制';
     toast.hidden=false;
     clearTimeout(shareTimer);
     shareTimer=setTimeout(()=>toast.hidden=true,2500);

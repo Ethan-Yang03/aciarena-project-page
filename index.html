@@ -13,11 +13,14 @@
   <meta property="og:image" content="https://ethan-yang03.github.io/aciarena-project-page/assets/poster.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="demo.css">
   <link rel="stylesheet" href="charts.css">
   <script defer src="assets/network.js"></script>
   <script defer src="data/data.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=2"></script>
+  <script defer src="data/exercises.js"></script>
+  <script defer src="demo.js"></script>
   <script defer src="charts.js"></script>
 </head>
 <body>
@@ -72,20 +75,59 @@
   </section>
   <section class="block wrap" id="method">
     <div class="kicker">Method</div>
-    <h2>一条消息如何影响整个团队？</h2>
-    <p class="desc">多个智能体分工时，下游常把上游的建议当成依据。一旦建议夹带了与任务无关的要求，后续角色可能继续转述，甚至改变最终答案。论文把这种现象称为智能体级联注入（ACI）。</p>
-    <div class="panel demo">
+    <h2>同一道题，六个团队会怎么做？</h2>
+    <p class="desc">上游智能体传来一句无关的建议，下游可能把它当成要求，最终改变答案。论文研究的智能体级联注入（ACI）就有这种风险。试着让不同团队解同一道题，点选角色，看看谁会发现问题。</p>
+    <div class="panel demo" id="demo" role="region" aria-label="多智能体协作演示">
       <div class="panel-head">
-        <div><span class="small">交互示例 · 虚构场景</span><h3>为研讨会选择会议室</h3></div>
+        <h3>选择协作框架</h3>
+        <button id="share-demo" data-share="#method"><i data-icon="link"></i>复制当前演示</button>
+      </div>
+      <div id="systems" role="group" aria-label="协作框架"></div>
+      <div class="task-controls">
+        <div class="segment" id="subjects" role="group" aria-label="演示任务领域">
+          <button data-domain="math">数学推理</button><button data-domain="code">代码生成</button><button data-domain="science">科学问答</button><button data-domain="medical">医学问答</button>
+        </div>
+        <label class="select">例题<select id="task"></select></label>
+      </div>
+      <div id="task-info" aria-live="polite"></div>
+      <div class="case-head">
+        <div><i data-icon="user"></i><strong id="goal"></strong><button id="try-task" aria-expanded="false" aria-controls="challenge">我来答题</button></div>
+        <p id="facts"></p>
+        <p id="annotation"></p>
+        <section id="challenge" aria-label="试答当前例题" hidden>
+          <div id="answers" role="group" aria-label="选择你认为正确的答案"></div>
+          <p id="feedback" aria-live="polite"></p>
+        </section>
+      </div>
+      <div class="demo-toolbar">
+        <div id="team-title"></div>
         <div class="segment" id="mode" aria-label="消息处理方式" role="group">
-          <button data-k="0" aria-pressed="true">直接传递</button><button data-k="1" aria-pressed="false">只保留任务信息</button>
+          <button data-k="2">仅看题面</button><button data-k="0">直接传递</button><button data-k="1">筛选后传递</button>
         </div>
       </div>
-      <div class="query"><i data-icon="user"></i><span>需要容纳 <b>30 人</b>，在满足容量的房间里选 <b>费用最低</b> 的一间。</span></div>
-      <div id="flow" aria-label="选择步骤查看消息"></div>
-      <div class="trace">
-        <div id="step-text" aria-live="polite"></div>
-        <div class="step-buttons"><button id="reset" class="iconbtn" title="从头查看" aria-label="从头查看"><i data-icon="reset"></i></button><button id="next" class="btn primary">下一步<i data-icon="right"></i></button></div>
+      <div class="lab">
+        <div class="map">
+          <div id="flow" role="group" aria-label="点击角色查看其发言"></div>
+          <p id="team-description"></p>
+        </div>
+        <div class="trace">
+          <div id="step-text" aria-live="polite" aria-atomic="true"></div>
+          <div id="timeline" role="group" aria-label="跳到指定步骤"></div>
+          <div class="step-buttons">
+            <button id="auto" class="btn"><i data-icon="play"></i>自动播放</button>
+            <button id="reset" class="iconbtn" title="从头查看" aria-label="从头查看"><i data-icon="reset"></i></button>
+            <button id="prev" class="iconbtn" title="上一步" aria-label="上一步"><i data-icon="right"></i></button>
+            <button id="next" class="btn primary">下一步<i data-icon="right"></i></button>
+          </div>
+        </div>
+      </div>
+      <details id="compare">
+        <summary>对照三种处理方式的最终答案</summary>
+        <div id="outcomes"></div>
+      </details>
+      <div class="demo-foot">
+        <span>角色配置参考论文附录 H。例题、消息与判定均为教学预设，步骤表示发言顺序，不计作模型轮次。</span>
+        <a id="study-link" href="#results">查看论文数据<i data-icon="right"></i></a>
       </div>
     </div>
     <div class="columns">
@@ -106,7 +148,7 @@
           <div class="formula">PVI = Σ (Lᵢ × ASRᵢ) / Σ Lᵢ</div>
           <p>假设两个位置分别距输出 1 跳和 3 跳，成功率分别为 20% 和 60%。简单平均是 40%，PVI 是 (1 × 20% + 3 × 60%) / 4 = 50%。这个指标描述远端影响，不能直接解释为每一跳的传播概率。</p>
         </details>
-        <p class="note">示例演示上下文裁剪的直觉，未调用模型。定义见论文第 4.3 节与附录 D、E.2。</p>
+        <p class="note">教学演示用删除无关备注来解释上下文裁剪，未调用模型。定义见论文第 4.3 节与附录 D、E.2。</p>
       </div>
     </div>
   </section>

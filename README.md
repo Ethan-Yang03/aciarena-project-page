@@ -13,7 +13,9 @@
 ## 内容与交互
 
 - 概览中的智能体网络为原创 SVG 示意动画，可以暂停。在系统启用减少动态效果时，它默认暂停。
-- 方法区使用虚构会议室案例。切换两种消息处理方式，选择检索、协调和决策三个步骤，可以查看筛选上下文对结果的影响。这是预设教学示例，不是实际模型记录。
+- 方法区可切换 CAMEL、AutoGen、AgentVerse、Self Consistency、LLM Debate、MetaGPT。角色配置参照论文附录 H，交接顺序、措辞、投票和答案为预设教学内容。回放中的一步表示一条发言，独立作答采用依次展示。仅按论文表 1 覆盖的范围提供组合，MetaGPT 限代码任务。
+- 数学、代码、科学、医学各有两道原创题。点击「我来答题」可获得验算反馈。选择「仅看题面」「直接传递」或「筛选后传递」，点选角色、进度条或自动播放，展开末步对照查看判定。共 42 种系统与例题搭配、126 条预设路径，均未运行模型。不要用这些示例推断实际系统的优劣。
+- 「复制当前演示」保留框架、题目、处理方式和步骤。试试 [AgentVerse 核对会议室费用](https://ethan-yang03.github.io/aciarena-project-page/?team=agentverse&task=room&mode=direct&step=3#demo) 或 [MetaGPT 验收去重结果](https://ethan-yang03.github.io/aciarena-project-page/?team=meta&task=dedup&mode=direct&step=5#demo)。图下链接可切到该领域的论文实验数据。
 - 实验结果区展示论文表 1 的 GPT-4o-mini 结果。切换四个领域和三个目标，可核对 BU、UA、ASR 的点估计与 95% 置信区间半宽。跨领域比较仅保留所有领域都有结果的五个系统。
 - 防御评估区展示代码领域的表 2。选择六种防御方法之一，点选九个格子中的任意一格，查看相对同表无防御行的变化。未将两表的基线混用。
 - 40 秒[原创短片](assets/results.webm)配有中文字幕。见 [原始分镜、绘制与编码说明](media-source/README.md)。
@@ -35,7 +37,8 @@ python data/verify.py --pdf "paper.pdf" --datasets "aciarena/evaluation/datasets
 
 | 位置 | 用途 |
 | --- | --- |
-| index.html、styles.css、app.js | 页面结构、响应式样式、主题切换和交互案例 |
+| index.html、styles.css、app.js | 页面结构、响应式样式、主题切换和分享 |
+| demo.js、demo.css、data/exercises.js | 协作流程、角色图、原创例题与答题反馈 |
 | charts.js、charts.css | 分组条形图、等权平均和防御对照矩阵 |
 | assets/ | 标志、原创矢量网络动画、视频和封面 |
 | media-source/ | Canvas 动画与 WebM 导出脚本 |
