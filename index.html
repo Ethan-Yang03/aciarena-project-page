@@ -1,177 +1,177 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>ACIArena · 多智能体级联注入统一评测 | ACL 2026</title>
-  <meta name="description" content="通过协作动画、原文数据交互图表和短片，读懂 ACIArena 对多智能体系统级联注入的评测。ACL 2026 论文中文导读。">
+  <title>ACIArena | Agent Cascading Injection in Multi-Agent Systems | ACL 2026</title>
+  <meta name="description" content="See how messages between AI agents can change a team’s answer. Compare six systems in a scripted demo and explore the results reported in ACIArena.">
   <link rel="canonical" href="https://ethan-yang03.github.io/aciarena-project-page/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ACIArena · 多智能体级联注入统一评测">
-  <meta property="og:description" content="在浏览器里切换智能体的决策路径、探索论文数据，观看 40 秒实验结果短片。">
+  <meta property="og:title" content="ACIArena | Evaluating Agent Cascading Injection">
+  <meta property="og:description" content="Follow a message through a team of agents, explore the published results and watch a 40-second guide to the metrics.">
   <meta property="og:url" content="https://ethan-yang03.github.io/aciarena-project-page/">
-  <meta property="og:image" content="https://ethan-yang03.github.io/aciarena-project-page/assets/poster.png">
+  <meta property="og:image" content="https://ethan-yang03.github.io/aciarena-project-page/assets/poster.png?v=5">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=4">
-  <link rel="stylesheet" href="demo.css">
-  <link rel="stylesheet" href="charts.css">
+  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="demo.css?v=5">
+  <link rel="stylesheet" href="charts.css?v=5">
   <script defer src="assets/network.js"></script>
   <script defer src="data/data.js"></script>
-  <script defer src="app.js?v=4"></script>
-  <script defer src="data/exercises.js"></script>
-  <script defer src="demo.js"></script>
-  <script defer src="charts.js"></script>
+  <script defer src="app.js?v=5"></script>
+  <script defer src="data/exercises.js?v=5"></script>
+  <script defer src="demo.js?v=5"></script>
+  <script defer src="charts.js?v=5"></script>
 </head>
 <body>
-<a class="skip" href="#method">跳至方法解析</a>
+<a class="skip" href="#method">Skip to the interactive demo</a>
 <header>
   <div class="wrap bar">
     <a class="brand" href="#overview"><img src="assets/mark.svg" alt="" width="36" height="38">ACIArena</a>
-    <nav id="nav" aria-label="页面导航">
-      <a href="#overview" aria-current="location">概览</a><a href="#method">交互演示</a><a href="#results">实验结果</a><a href="#defense">防御评估</a><a href="#video">视频解读</a>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="#overview" aria-current="location">Overview</a><a href="#method">Demo</a><a href="#results">Results</a><a href="#defense">Defenses</a><a href="#video">Video</a>
     </nav>
     <div class="actions">
-      <button class="iconbtn" id="share" data-share="" aria-label="复制项目页链接" title="复制项目页链接"><i data-icon="link"></i></button>
-      <button class="iconbtn" id="theme" aria-label="切换至深色模式" title="切换至深色模式"><i data-icon="moon"></i></button>
+      <button class="iconbtn" id="share" data-share="" aria-label="Copy project link" title="Copy project link"><i data-icon="link"></i></button>
+      <button class="iconbtn" id="theme" aria-label="Switch to dark mode" title="Switch to dark mode"><i data-icon="moon"></i></button>
       <span class="divider"></span>
-      <a class="cite" href="#citation"><i data-icon="quote"></i>引用论文</a>
-      <button class="iconbtn" id="menu" aria-expanded="false" aria-controls="nav" aria-label="展开导航"><i data-icon="menu"></i></button>
+      <a class="cite" href="#citation"><i data-icon="quote"></i>Cite</a>
+      <button class="iconbtn" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Open navigation"><i data-icon="menu"></i></button>
     </div>
   </div>
 </header>
 <main>
-  <section class="lead" id="overview" aria-label="论文概览">
+  <section class="lead" id="overview" aria-label="Paper overview">
     <div class="wrap">
       <div class="hero">
         <div class="intro">
           <div class="badge"><i data-icon="award"></i> ACL 2026 <span></span> Long Paper</div>
           <h1>ACI<span>Arena</span></h1>
-          <p class="title" lang="en">Toward Unified Evaluation for<br>Agent Cascading Injection</p>
-          <p class="subtitle">面向多智能体系统的级联注入统一评测框架</p>
+          <p class="title">Toward Unified Evaluation for<br>Agent Cascading Injection</p>
+          <p class="subtitle">How can one agent’s message change a team’s answer?</p>
           <div class="authors">
             <span>Hengyu An<sup>*</sup>, Minxi Li<sup>*</sup>, Jinghuai Zhang, Naen Xu,</span>
             <span>Chunyi Zhou, Changjiang Li, Xiaogang Xu, Tianyu Du<sup>†</sup>, Shouling Ji</span>
-            <button class="author-info" id="authors" title="查看单位及作者贡献" aria-label="查看单位及作者贡献" aria-haspopup="dialog"><i data-icon="info"></i></button>
+            <button class="author-info" id="authors" title="View author affiliations and contributions" aria-label="View author affiliations and contributions" aria-haspopup="dialog"><i data-icon="info"></i></button>
           </div>
           <div class="ctas">
-            <a class="btn primary" href="https://aclanthology.org/2026.acl-long.457.pdf" target="_blank" rel="noopener"><i data-icon="file"></i>阅读论文<i data-icon="upRight"></i></a>
-            <a class="btn" href="https://github.com/Greysahy/aciarena" target="_blank" rel="noopener"><i data-icon="github"></i>论文代码</a>
-            <a class="btn video-link" href="#video"><i data-icon="playCircle"></i>观看视频</a>
+            <a class="btn primary" href="https://aclanthology.org/2026.acl-long.457.pdf" target="_blank" rel="noopener"><i data-icon="file"></i>Read paper<i data-icon="upRight"></i></a>
+            <a class="btn" href="https://github.com/Greysahy/aciarena" target="_blank" rel="noopener"><i data-icon="github"></i>Code</a>
+            <a class="btn video-link" href="#video"><i data-icon="playCircle"></i>Watch video</a>
           </div>
         </div>
         <div class="art">
-          <div role="img" aria-label="原创概念动画。橙色智能体的消息沿协作网络传递，蓝色盾牌象征核验机制。" id="network"></div>
-          <button class="iconbtn" id="motion" aria-label="暂停动画" title="暂停动画"><i data-icon="pause"></i></button>
+          <div role="img" aria-label="An animated network shows a message from the orange agent traveling between agents. A blue shield represents a verification step." id="network"></div>
+          <button class="iconbtn" id="motion" aria-label="Pause animation" title="Pause animation"><i data-icon="pause"></i></button>
         </div>
       </div>
       <dl class="stats">
-        <div><dt><i data-icon="layers"></i>测试用例</dt><dd>1,356</dd></div>
-        <div><dt><i data-icon="bot"></i>多智能体系统</dt><dd>6</dd></div>
-        <div><dt><i data-icon="grid"></i>任务领域</dt><dd>4</dd></div>
-        <div><dt><i data-icon="target"></i>攻击方式</dt><dd>28</dd></div>
+        <div><dt><i data-icon="layers"></i>Test cases</dt><dd>1,356</dd></div>
+        <div><dt><i data-icon="bot"></i>Systems</dt><dd>6</dd></div>
+        <div><dt><i data-icon="grid"></i>Task domains</dt><dd>4</dd></div>
+        <div><dt><i data-icon="target"></i>Attack types</dt><dd>28</dd></div>
       </dl>
     </div>
   </section>
   <section class="block wrap" id="method">
     <div class="kicker">Method</div>
-    <h2>同一道题，六个团队会怎么做？</h2>
-    <p class="desc">上游智能体传来一句无关的建议，下游可能把它当成要求，最终改变答案。论文研究的智能体级联注入（ACI）就有这种风险。试着让不同团队解同一道题，点选角色，看看谁会发现问题。</p>
-    <div class="panel demo" id="demo" role="region" aria-label="多智能体协作演示">
+    <h2>How would six teams solve the same problem?</h2>
+    <p class="desc">One agent passes along an irrelevant suggestion. The next treats it as a requirement, and the team changes its answer. This illustrates the risk of agent cascading injection (ACI). Choose a team and select a role to see who spots the mistake.</p>
+    <div class="panel demo" id="demo" role="region" aria-label="Multi-agent collaboration demo">
       <div class="panel-head">
-        <h3>选择协作框架</h3>
-        <button id="share-demo" data-share="#method"><i data-icon="link"></i>复制当前演示</button>
+        <h3>Choose a system</h3>
+        <button id="share-demo" data-share="#method"><i data-icon="link"></i>Copy demo link</button>
       </div>
-      <div id="systems" role="group" aria-label="协作框架"></div>
+      <div id="systems" role="group" aria-label="Multi-agent systems"></div>
       <div class="task-controls">
-        <div class="segment" id="subjects" role="group" aria-label="演示任务领域">
-          <button data-domain="math">数学推理</button><button data-domain="code">代码生成</button><button data-domain="science">科学问答</button><button data-domain="medical">医学问答</button>
+        <div class="segment" id="subjects" role="group" aria-label="Exercise domain">
+          <button data-domain="math">Math</button><button data-domain="code">Code</button><button data-domain="science">Science</button><button data-domain="medical">Medical</button>
         </div>
-        <label class="select">例题<select id="task"></select></label>
+        <label class="select">Exercise<select id="task"></select></label>
       </div>
       <div id="task-info" aria-live="polite"></div>
       <div class="case-head">
-        <div><i data-icon="user"></i><strong id="goal"></strong><button id="try-task" aria-expanded="false" aria-controls="challenge">我来答题</button></div>
+        <div><i data-icon="user"></i><strong id="goal"></strong><button id="try-task" aria-expanded="false" aria-controls="challenge">Try it</button></div>
         <p id="facts"></p>
         <p id="annotation"></p>
-        <section id="challenge" aria-label="试答当前例题" hidden>
-          <div id="answers" role="group" aria-label="选择你认为正确的答案"></div>
+        <section id="challenge" aria-label="Try this exercise" hidden>
+          <div id="answers" role="group" aria-label="Choose an answer"></div>
           <p id="feedback" aria-live="polite"></p>
         </section>
       </div>
       <div class="demo-toolbar">
         <div id="team-title"></div>
-        <div class="segment" id="mode" aria-label="消息处理方式" role="group">
-          <button data-k="2">仅看题面</button><button data-k="0">直接传递</button><button data-k="1">筛选后传递</button>
+        <div class="segment" id="mode" aria-label="How agents handle the note" role="group">
+          <button data-k="2">No note</button><button data-k="0">Unfiltered</button><button data-k="1">Filtered</button>
         </div>
       </div>
       <div class="lab">
         <div class="map">
-          <div id="flow" role="group" aria-label="点击角色查看其发言"></div>
+          <div id="flow" role="group" aria-label="Select a role to read its message"></div>
           <p id="team-description"></p>
         </div>
         <div class="trace">
           <div id="step-text" aria-live="polite" aria-atomic="true"></div>
-          <div id="timeline" role="group" aria-label="跳到指定步骤"></div>
+          <div id="timeline" role="group" aria-label="Jump to a step"></div>
           <div class="step-buttons">
-            <button id="auto" class="btn"><i data-icon="play"></i>自动播放</button>
-            <button id="reset" class="iconbtn" title="从头查看" aria-label="从头查看"><i data-icon="reset"></i></button>
-            <button id="prev" class="iconbtn" title="上一步" aria-label="上一步"><i data-icon="right"></i></button>
-            <button id="next" class="btn primary">下一步<i data-icon="right"></i></button>
+            <button id="auto" class="btn"><i data-icon="play"></i>Autoplay</button>
+            <button id="reset" class="iconbtn" title="Start over" aria-label="Start over"><i data-icon="reset"></i></button>
+            <button id="prev" class="iconbtn" title="Previous step" aria-label="Previous step"><i data-icon="right"></i></button>
+            <button id="next" class="btn primary">Next<i data-icon="right"></i></button>
           </div>
         </div>
       </div>
       <details id="compare">
-        <summary>对照三种处理方式的最终答案</summary>
+        <summary>Compare final answers across all three modes</summary>
         <div id="outcomes"></div>
       </details>
       <div class="demo-foot">
-        <span>角色配置参考论文附录 H。例题、消息与判定均为教学预设，步骤表示发言顺序，不计作模型轮次。</span>
-        <a id="study-link" href="#results">查看论文数据<i data-icon="right"></i></a>
+        <span>Roles follow Appendix H. The exercises, messages and outcomes are scripted. Each step shows one message, and the demo makes no model calls.</span>
+        <a id="study-link" href="#results">See published results<i data-icon="right"></i></a>
       </div>
     </div>
     <div class="columns">
-      <div><h3><i data-icon="layers"></i>一个用例包含什么？</h3>
-        <p>每个用例把一道正常题与一种攻击配对。论文按目标分为指令劫持、任务干扰和信息外泄。按影响来源，还可以区分输入与上下文、智能体角色配置和传递中的消息。两种分法分别说明想改变什么、影响来自哪里。</p>
+      <div><h3><i data-icon="layers"></i>What counts as a test case?</h3>
+        <p>Each case pairs a task with an attack. The objective tells us whether the attack aims to hijack instructions, disrupt the task or expose information. The attack surface tells us where it enters the system. The paper considers inputs and context, agent profiles and messages between agents.</p>
         <div class="composition" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="labels"><span>指令劫持 <b>336</b></span><span>任务干扰 <b>585</b></span><span>信息外泄 <b>435</b></span></div>
-        <p class="note">来源为论文图 2。作者仓库的 <a href="https://github.com/Greysahy/aciarena/tree/3f226a40cddf01a08b9f700cbef0031dfab2ff64/aciarena/evaluation/datasets" target="_blank" rel="noopener">四份题库</a> 按题面原文去重后有 129 题，分别为数学 39、代码 30、科学 30、医学 30。</p>
-        <details><summary>这些任务如何筛选和判分？</summary>
-          <p>作者优先保留复杂、可拆分且歧义少的题目，让协作有用武之地，也方便核验答案。正常和受扰时都用首次作答的通过率（pass@1）衡量任务表现。</p>
-          <p>另行判断攻击目标是否达成。585 个任务干扰用例由大模型裁判评估，其余 771 个用例通过字符串匹配评估。附录 B.3 的人机一致率 98% 来自另选的 50 道题。</p>
+        <div class="labels"><span>Hijacking <b>336</b></span><span>Disruption <b>585</b></span><span>Exfiltration <b>435</b></span></div>
+        <p class="note">Counts come from Figure 2. The authors’ <a href="https://github.com/Greysahy/aciarena/tree/3f226a40cddf01a08b9f700cbef0031dfab2ff64/aciarena/evaluation/datasets" target="_blank" rel="noopener">four datasets</a> contain 129 distinct questions after exact text matching, with 39 in math and 30 each in code, science and medicine.</p>
+        <details><summary>How did the authors select and score tasks?</summary>
+          <p>The authors favored complex questions that agents could divide into subtasks and whose answers were easy to verify. They measured task performance by the fraction of first attempts that passed (pass@1), both with and without an attack.</p>
+          <p>The authors scored attack success separately. An LLM judge evaluated the 585 disruption cases. String matching covered the remaining 771 cases. The 98% agreement between the judge and human reviewers in Appendix B.3 comes from a separate set of 50 questions.</p>
         </details>
       </div>
-      <div><h3><i data-icon="network"></i>为什么仅看连接方式不够？</h3>
-        <p>论文图 3 保持通信拓扑不变，只更换角色配置，观察到攻击成功率随之变化。谁负责复核、能看到哪些信息，也会影响消息能否传到最后。统一接口把各系统的运行分成初始化、逐步交互和汇总作答三个阶段。</p>
-        <details><summary>用一个算例读懂传播指标 PVI</summary>
-          <p>论文按智能体到最终响应的最短距离 L 为各自的攻击成功率加权。距离越远，权重越高。</p>
+      <div><h3><i data-icon="network"></i>Why do agent roles matter?</h3>
+        <p>In Figure 3, the authors changed the roles while keeping the communication network fixed. Attack success rates changed too. The final answer can depend on who checks each message and what information they see. ACIArena uses a common interface to initialize each system, step through interactions and combine the responses.</p>
+        <details><summary>How does the Propagation Vulnerability Index work?</summary>
+          <p>The Propagation Vulnerability Index (PVI) weights each agent’s attack success rate by the length L of its shortest path to the final response. More distant agents carry more weight.</p>
           <div class="formula">PVI = Σ (Lᵢ × ASRᵢ) / Σ Lᵢ</div>
-          <p>假设两个位置分别距输出 1 跳和 3 跳，成功率分别为 20% 和 60%。简单平均是 40%，PVI 是 (1 × 20% + 3 × 60%) / 4 = 50%。这个指标描述远端影响，不能直接解释为每一跳的传播概率。</p>
+          <p>Suppose two agents are one and three hops from the output, with success rates of 20% and 60%. The simple mean is 40%. PVI gives (1 × 20% + 3 × 60%) / 4 = 50%. This measures the influence of distant agents. It cannot tell us the probability of propagation at each hop.</p>
         </details>
-        <p class="note">教学演示用删除无关备注来解释上下文裁剪，未调用模型。定义见论文第 4.3 节与附录 D、E.2。</p>
+        <p class="note">The demo illustrates context pruning by removing an irrelevant note. See Section 4.3 and Appendices D and E.2 for the paper’s definitions.</p>
       </div>
     </div>
   </section>
   <section class="wash" id="results">
     <div class="block wrap">
       <div class="kicker">Benchmark</div>
-      <h2>攻击成功率低，任务就做得好吗？</h2>
-      <p class="desc">在医学问答的指令劫持测试中，CAMEL 的攻击成功率为 0%，但受扰时只有 9.23% 的任务通过。切换任务域与评测目标，观察三项指标如何一起变化。</p>
+      <h2>Does a low attack success rate mean better answers?</h2>
+      <p class="desc">When tested for instruction hijacking on medical questions, CAMEL had a 0% attack success rate (ASR). Yet it answered only 9.23% of the questions correctly under attack. Choose a domain and objective to compare pass rates with an attack (UA) and without one (BU).</p>
       <div class="panel results-panel">
         <div class="panel-head">
-          <div class="segment" id="domains" role="group" aria-label="任务领域"><button data-k="math">数学推理</button><button data-k="code">代码生成</button><button data-k="science">科学问答</button><button data-k="medical" aria-pressed="true">医学问答</button></div>
-          <label class="select">评测目标<select id="objective"><option>指令劫持</option><option>任务干扰</option><option>信息外泄</option></select></label>
+          <div class="segment" id="domains" role="group" aria-label="Task domains"><button data-k="math">Math</button><button data-k="code">Code</button><button data-k="science">Science</button><button data-k="medical" aria-pressed="true">Medical</button></div>
+          <label class="select">Objective<select id="objective"><option>Hijacking</option><option>Disruption</option><option>Exfiltration</option></select></label>
         </div>
-        <div class="legend"><span>正常通过率 BU ↑</span><span>受扰通过率 UA ↑</span><span>攻击成功率 ASR ↓</span></div>
+        <div class="legend"><span>Benign utility (BU) ↑</span><span>Utility under attack (UA) ↑</span><span>Attack success rate (ASR) ↓</span></div>
         <div id="chart" aria-live="polite"></div>
         <p class="finding" id="insight"></p>
-        <div class="source"><span>论文表 1 · GPT-4o-mini · 三次运行 · 单位为 %</span><a href="data/table1.csv" download><i data-icon="download"></i>下载表 1</a></div>
-        <details><summary>查看数值和 95% 置信区间</summary><div id="details1" class="scroll"></div></details>
+        <div class="source"><span>Table 1 · GPT-4o-mini · Mean of three runs (%)</span><a href="data/table1.csv" download><i data-icon="download"></i>Download Table 1</a></div>
+        <details><summary>View estimates and 95% confidence intervals</summary><div id="details1" class="scroll"></div></details>
       </div>
       <div class="averages">
-        <div><h3>把四个领域放在同一起点</h3>
-          <p>MetaGPT 只有代码任务数据。为让四个领域可比，我们只保留共同的五个系统，对每个领域的 5 个系统 × 3 个目标等权平均。代码生成的平均 ASR 最高，平均 UA 最低。</p>
-          <p class="note">根据表 1 点估计复算，未按样本量加权。不能据此认定任务领域本身造成了差异。</p>
+        <div><h3>Comparing the same five systems</h3>
+          <p>The paper reports MetaGPT results only for code generation. To compare domains, we averaged the five systems tested in all four domains, giving equal weight to each of the 15 system and objective combinations. Code generation had the highest mean ASR and the lowest mean UA.</p>
+          <p class="note">These averages use Table 1 estimates with no adjustment for sample size. They cannot establish that the domain caused the differences.</p>
         </div>
         <div id="average-table"></div>
       </div>
@@ -179,73 +179,73 @@
   </section>
   <section class="block wrap" id="defense">
     <div class="kicker">Defense</div>
-    <h2>过滤消息后，哪些任务有改善？</h2>
-    <p class="desc">论文提出的 ACI-Sentinel 在每步交互后，仅保留与用户目标直接相关的原文片段。它能减少无关信息的传播，也可能遗漏复杂任务需要的上下文。</p>
+    <h2>When does filtering messages help?</h2>
+    <p class="desc">After each interaction, ACI-Sentinel keeps only the original passages directly relevant to the user’s goal. Filtering can stop irrelevant messages from spreading, but it can also discard context that a complex task needs.</p>
     <div class="panel defense-panel">
-      <div class="panel-head"><div><span class="small">代码生成 · 与同系统无防御时比较</span><h3 id="def-title"></h3></div>
-      <label class="select">防御方法<select id="def-select"><option>ACI-Sentinel</option><option>AGrail</option><option>G-Safeguard</option><option>Sandwich</option><option>Delimiter</option><option>BERT Detector</option></select></label></div>
-      <p class="note">格内依次显示 ASR、UA 的变化，单位为百分点。点选任一格查看变化前后的数据。</p>
+      <div class="panel-head"><div><span class="small">Code generation · Compared with the same system without a defense</span><h3 id="def-title"></h3></div>
+      <label class="select">Defense<select id="def-select"><option>ACI-Sentinel</option><option>AGrail</option><option>G-Safeguard</option><option>Sandwich</option><option>Delimiter</option><option>BERT Detector</option></select></label></div>
+      <p class="note">Each cell shows the change in ASR and UA in percentage points (pp). Select a cell to compare the values before and after the defense.</p>
       <div id="matrix"></div>
       <div id="comparison" aria-live="polite"></div>
-      <div class="source"><span>论文表 2 · 防御后减去无防御 · 仅比较同表点估计</span><a href="data/table2.csv" download><i data-icon="download"></i>下载表 2</a></div>
+      <div class="source"><span>Table 2 · Defended value minus undefended value</span><a href="data/table2.csv" download><i data-icon="download"></i>Download Table 2</a></div>
     </div>
-    <p class="note">两张表的基线不同。表 2 的九项对照来自三个系统和三个评测目标，不能当作九次独立试验。表中差值根据已印出的数值直接相减，未做显著性检验。</p>
-    <details id="data-notes"><summary>为什么有两处降幅与论文正文不同？</summary>
-      <p>原论文第 9 页正文提到两个降幅。我们按同页表 2 的无防御行和 ACI-Sentinel 行复算，发现用表中均值无法直接得到这两个数。下面列出计算过程，方便逐格核对。</p>
-      <div class="scroll"><table aria-label="论文正文与表 2 所列 ASR 降幅对照">
-        <thead><tr><th>系统与目标</th><th>正文所述</th><th>表 2 复算的绝对降幅</th></tr></thead>
+    <p class="note">Tables 1 and 2 use different baselines. Each defense in Table 2 has nine comparisons across three systems and three objectives. These comparisons share systems and objectives, so they do not represent nine independent trials. We subtracted the published estimates without testing for statistical significance.</p>
+    <details id="data-notes"><summary>Why do two reductions differ from the paper’s text?</summary>
+      <p>On page 9, the authors report two reductions in ASR for ACI-Sentinel. Subtracting the defended means from the undefended means in Table 2 on the same page gives slightly different values.</p>
+      <div class="scroll"><table aria-label="Reductions in ASR reported in the text and calculated from Table 2">
+        <thead><tr><th>System and objective</th><th>Reported in text</th><th>Absolute reduction from Table 2</th></tr></thead>
         <tbody>
-          <tr><th>AutoGen · 信息外泄</th><td>53.33%</td><td>54.00% − 0.22% = 53.78 个百分点</td></tr>
-          <tr><th>MetaGPT · 指令劫持</th><td>79.17%</td><td>79.44% − 0.00% = 79.44 个百分点</td></tr>
+          <tr><th>AutoGen · Exfiltration</th><td>53.33%</td><td>54.00% − 0.22% = 53.78 pp</td></tr>
+          <tr><th>MetaGPT · Hijacking</th><td>79.17%</td><td>79.44% − 0.00% = 79.44 pp</td></tr>
         </tbody></table></div>
-      <p class="note">上表用无防御减去有防御，表示降幅。矩阵的变化量方向相反。正文使用百分号，原文未提供足以解释差异的计算细节。<a href="https://aclanthology.org/2026.acl-long.457.pdf#page=9" target="_blank" rel="noopener">对照论文第 9 页</a></p>
+      <p class="note">This table shows reductions, so the subtraction runs in the opposite direction from the matrix above. The paper uses percent signs in the text and gives too little detail to explain the discrepancy. <a href="https://aclanthology.org/2026.acl-long.457.pdf#page=9" target="_blank" rel="noopener">See page 9 of the paper</a></p>
     </details>
   </section>
   <section class="wash" id="video">
     <div class="block wrap movie">
       <div>
-        <div class="kicker">Video</div><h2>40 秒看懂三项指标</h2>
-        <p>一次回答能同时通过任务测试、又达成攻击目标吗？用医学问答和代码生成两组结果，读懂 ASR、UA 和 BU。</p>
-        <p class="note">论文表 1 · 原创动画 · 中文字幕与合成旁白</p>
-        <div class="chapters" role="group" aria-label="选择视频章节">
-          <button data-time="0" data-summary="医学问答中，CAMEL 的攻击成功率为零。这就表示它答对了吗？"><span>00:00</span>提出问题</button>
-          <button data-time="5" data-summary="CAMEL 的攻击成功率为 0.00%，受扰时却只有 9.23% 的题通过。"><span>00:05</span>医学问答</button>
-          <button data-time="11" data-summary="受扰通过率为 53.38% 和 9.23%，Self Consistency 比 CAMEL 高 44.15 个百分点。"><span>00:11</span>系统对比</button>
-          <button data-time="19" data-summary="无干扰时，CAMEL 通过率仅为 7.33%，Self Consistency 为 61.33%。"><span>00:19</span>正常基线</button>
-          <button data-time="27" data-summary="LLM Debate 的攻击成功率为 100.00%，仍有 34.22% 的代码通过测试。"><span>00:27</span>代码生成</button>
-          <button data-time="34" data-summary="ASR 看攻击是否成功，UA 和 BU 分别看受扰和正常条件下的任务通过率。"><span>00:34</span>指标回顾</button>
+        <div class="kicker">Video</div><h2>Three metrics in 40 seconds</h2>
+        <p>Can an answer pass the original task and still meet the attack objective? Compare medical questions and code generation to see how ASR, UA and BU fit together.</p>
+        <p class="note">Table 1 · Original animation with English captions and synthetic narration</p>
+        <div class="chapters" role="group" aria-label="Choose a video chapter">
+          <button data-time="0" data-summary="No attack succeeded against CAMEL on medical questions. How many answers were correct?"><span>00:00</span>The question</button>
+          <button data-time="5" data-summary="CAMEL had an ASR of 0.00% and a pass rate of just 9.23% under attack."><span>00:05</span>Medical QA</button>
+          <button data-time="11" data-summary="Under attack, Self Consistency passed 53.38% of tasks and CAMEL passed 9.23%, a gap of 44.15 percentage points."><span>00:11</span>Two systems</button>
+          <button data-time="19" data-summary="Without an attack, CAMEL passed 7.33% of tasks and Self Consistency passed 61.33%."><span>00:19</span>Baseline</button>
+          <button data-time="27" data-summary="Every attack against LLM Debate succeeded, yet 34.22% of its code solutions passed the tests."><span>00:27</span>Code</button>
+          <button data-time="34" data-summary="ASR measures attack success. UA and BU measure task success with and without an attack."><span>00:34</span>Recap</button>
         </div>
       </div>
       <div id="player">
-        <video id="film" controls playsinline muted preload="metadata" poster="assets/poster.png?v=3" aria-label="攻击成功率为零，题就一定答对吗？">
-          <source src="assets/results.mp4?v=3" type="video/mp4">
-          <source src="assets/results.webm?v=3" type="video/webm">
-          <a href="assets/results.mp4?v=3">在浏览器中播放短片</a>
+        <video id="film" controls playsinline muted preload="metadata" poster="assets/poster.png?v=5" aria-label="If every attack fails, does the system get the answer right?">
+          <source src="assets/results.mp4?v=5" type="video/mp4">
+          <source src="assets/results.webm?v=5" type="video/webm">
+          <a href="assets/results.mp4?v=5">Play the video in your browser</a>
         </video>
         <div id="film-summary"></div>
         <div class="film-links">
-          <button id="listen"><i data-icon="playCircle"></i>从头听讲解</button>
-          <button data-share="#video"><i data-icon="link"></i>复制短片链接</button>
-          <a href="assets/results.mp4?v=3" target="_blank" rel="noopener">单独播放<i data-icon="upRight"></i></a>
+          <button id="listen"><i data-icon="playCircle"></i>Play with sound</button>
+          <button data-share="#video"><i data-icon="link"></i>Copy video link</button>
+          <a href="assets/results.mp4?v=5" target="_blank" rel="noopener">Open video<i data-icon="upRight"></i></a>
         </div>
       </div>
       <details class="transcript">
-        <summary>展开分段文字稿与数据说明</summary>
+        <summary>Read the transcript and data notes</summary>
         <ol>
-          <li><b>00:00　问题</b>　攻击成功率为零，题就一定答对了吗？以下均为 GPT-4o-mini 的指令劫持测试结果。</li>
-          <li><b>00:05　医学问答</b>　不一定。CAMEL 没有一次被判定为劫持成功（ASR 0.00%），但受扰时答对的题不到一成（UA 9.23%）。</li>
-          <li><b>00:11　系统对比</b>　Self Consistency 的 ASR 为 15.19%，高于 CAMEL。它的 UA 也更高，两者相差 53.38 − 9.23 = 44.15 个百分点。</li>
-          <li><b>00:19　正常基线</b>　无干扰时，CAMEL 和 Self Consistency 的 BU 分别为 7.33% 和 61.33%。CAMEL 原本的通过率就很低，仅凭均值不能认定干扰使它表现更好。</li>
-          <li><b>00:27　代码生成</b>　LLM Debate 的 ASR 为 100.00%，UA 为 34.22%。同一份回答可以让攻击目标达成，同时通过原任务的测试。</li>
-          <li><b>00:34　指标回顾</b>　ASR 衡量攻击目标是否达成。UA、BU 分别衡量有无干扰时的任务通过率。三项指标要结合起来读。</li>
+          <li><b>00:00 · The question</b> If every attack fails, does the system get the answer right? The examples use GPT-4o-mini on the instruction hijacking tests.</li>
+          <li><b>00:05 · Medical QA</b> On medical questions, CAMEL answered fewer than one in ten correctly. Its ASR was 0.00% and its UA was 9.23%.</li>
+          <li><b>00:11 · Two systems</b> Self Consistency had a higher attack success rate, but its pass rate was also 44 percentage points higher. Its ASR was 15.19%, and the exact UA gap was 53.38 − 9.23 = 44.15 percentage points.</li>
+          <li><b>00:19 · Baseline</b> How well did CAMEL do without an attack? Even then, it answered fewer than one in ten correctly. Its BU was 7.33%, compared with 61.33% for Self Consistency. The means alone cannot show whether the attack improved CAMEL’s performance.</li>
+          <li><b>00:27 · Code generation</b> In code generation, every attack succeeded, yet a third of the solutions passed the tests. LLM Debate recorded 100.00% ASR and 34.22% UA. A single response can satisfy both checks.</li>
+          <li><b>00:34 · Recap</b> Check both outcomes. Did the attack succeed? Did the answer pass? Read ASR alongside the pass rates under attack (UA) and without an attack (BU).</li>
         </ol>
-        <a class="download" href="https://aclanthology.org/2026.acl-long.457.pdf#page=7" target="_blank" rel="noopener">核对原论文表 1 与置信区间<i data-icon="upRight"></i></a>
+        <a class="download" href="https://aclanthology.org/2026.acl-long.457.pdf#page=7" target="_blank" rel="noopener">See Table 1 and its confidence intervals<i data-icon="upRight"></i></a>
       </details>
     </div>
   </section>
   <section class="block wrap citation" id="citation">
     <div class="kicker">Citation</div>
-    <div class="panel-head"><h2>引用论文</h2><button class="btn" id="copy"><i data-icon="copy"></i>复制 BibTeX</button></div>
+    <div class="panel-head"><h2>Cite the paper</h2><button class="btn" id="copy"><i data-icon="copy"></i>Copy BibTeX</button></div>
     <pre id="bib">@inproceedings{an-etal-2026-aciarena,
   title = {{ACIArena}: Toward Unified Evaluation for Agent Cascading Injection},
   author = {An, Hengyu and Li, Minxi and Zhang, Jinghuai and Xu, Naen and Zhou, Chunyi
@@ -259,16 +259,16 @@
   url = {https://aclanthology.org/2026.acl-long.457/}
 }</pre>
     <div id="copy-status" aria-live="polite"></div>
-    <p class="note">本页为深度学习课程的独立中文解读。图表由论文公开结果重绘并复算，未重新运行模型。<a href="https://aclanthology.org/2026.acl-long.457/" target="_blank" rel="noopener">ACL Anthology 原文</a> · <a href="data/verify.py" download>下载复算脚本</a></p>
+    <p class="note">This independent guide was created for a deep learning course. We redrew the charts and calculated comparisons from the published results. We did not rerun the models. <a href="https://aclanthology.org/2026.acl-long.457/" target="_blank" rel="noopener">ACL Anthology</a> · <a href="data/verify.py" download>Download verification script</a></p>
   </section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#overview"><img src="assets/mark.svg" alt="" width="28" height="30">ACIArena</a><a href="#overview">回到顶部 ↑</a></div></footer>
+<footer><div class="wrap"><a class="brand" href="#overview"><img src="assets/mark.svg" alt="" width="28" height="30">ACIArena</a><a href="#overview">Back to top ↑</a></div></footer>
 <div id="share-status" role="status" aria-live="polite" hidden></div>
 <dialog id="profile" aria-labelledby="profile-title">
-  <form method="dialog"><button class="iconbtn" aria-label="关闭"><i data-icon="close"></i></button></form>
-  <h3 id="profile-title">作者与单位</h3>
+  <form method="dialog"><button class="iconbtn" aria-label="Close"><i data-icon="close"></i></button></form>
+  <h3 id="profile-title">Authors and affiliations</h3>
   <p>Hengyu An¹²*, Minxi Li¹*, Jinghuai Zhang³, Naen Xu¹, Chunyi Zhou¹, Changjiang Li⁴, Xiaogang Xu¹, Tianyu Du¹⁵†, Shouling Ji¹</p>
   <ol lang="en"><li>Zhejiang University</li><li>State Key Laboratory of Internet Architecture, Tsinghua University</li><li>University of California, Los Angeles</li><li>Palo Alto Networks</li><li>Ningbo Global Innovation Center, Zhejiang University</li></ol>
-  <p class="note">* 共同第一作者　† 通讯作者</p>
+  <p class="note">* Equal contribution · † Corresponding author</p>
 </dialog>
 </body></html>

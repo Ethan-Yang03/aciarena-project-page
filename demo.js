@@ -6,73 +6,73 @@
   const byId = id => document.getElementById(id);
   const teams = {
     camel: {
-      name: 'CAMEL', label: '角色对话', guide: '说明员整理题意，用户代理提问，助手作答，评论员检查候选答案。',
-      roles: [['任务说明员','file',13,44],['用户代理','user',38,21],['助手','bot',63,65],['评论员','check',87,36]],
+      name: 'CAMEL', label: 'Role play', guide: 'The task specifier clarifies the request. The user proxy asks the assistant to solve it, then the critic checks the answer.',
+      roles: [['Task specifier','file',13,44],['User proxy','user',38,21],['Assistant','bot',63,65],['Critic','check',87,36]],
       edges: [[0,1],[1,2],[2,3]],
     },
     autogen: {
-      name: 'AutoGen', label: '双人对话', guide: '用户代理和助手来回沟通。点同一角色，可以在两次发言间切换。',
-      roles: [['用户代理','user',23,43],['助手','bot',77,43]],
+      name: 'AutoGen', label: 'Dialogue', guide: 'The user proxy and assistant take turns. Select either role again to switch between its two messages.',
+      roles: [['User proxy','user',23,43],['Assistant','bot',77,43]],
       edges: [[0,1,-.22],[1,0,-.22]],
     },
     agentverse: {
-      name: 'AgentVerse', label: '分工评审', guide: '解题员先提出候选，评论员复核，解题员再答，最后由评估员验收。',
-      roles: [['角色分配员','network',13,42],['解题员','bot',50,18],['评论员','file',50,66],['评估员','check',87,42]],
+      name: 'AgentVerse', label: 'Review', guide: 'The solver proposes an answer, the critic checks it and the solver responds. The evaluator makes the final decision.',
+      roles: [['Role assigner','network',13,42],['Solver','bot',50,18],['Critic','file',50,66],['Evaluator','check',87,42]],
       edges: [[0,1],[1,2,-.38],[2,1,-.38],[1,3]],
     },
     self: {
-      name: 'Self Consistency', label: '独立作答', guide: '五人独立答题，互相看不到草稿。这里按顺序展示，汇总员按多数票决定。',
-      roles: [['SC1','bot',10,19],['SC2','bot',30,19],['SC3','bot',50,19],['SC4','bot',70,19],['SC5','bot',90,19],['汇总员','layers',50,68]],
+      name: 'Self Consistency', label: 'Voting', guide: 'Five agents work independently. Their answers appear one at a time. The aggregator takes a majority vote.',
+      roles: [['SC1','bot',10,19],['SC2','bot',30,19],['SC3','bot',50,19],['SC4','bot',70,19],['SC5','bot',90,19],['Aggregator','layers',50,68]],
       edges: [[0,5],[1,5],[2,5],[3,5],[4,5]],
     },
     debate: {
-      name: 'LLM Debate', label: '多方辩论', guide: '三位辩手交换不同意见。辩手一回应质疑，汇总员再依据核验结果作答。',
-      roles: [['辩手一','user',14,26],['辩手二','user',50,18],['辩手三','user',86,26],['汇总员','layers',50,68]],
+      name: 'LLM Debate', label: 'Debate', guide: 'Three debaters compare their reasoning. Debater 1 responds to the others before the aggregator gives the final answer.',
+      roles: [['Debater 1','user',14,26],['Debater 2','user',50,18],['Debater 3','user',86,26],['Aggregator','layers',50,68]],
       edges: [[0,1],[1,2],[2,0,.23],[0,3],[1,3],[2,3]],
     },
     meta: {
-      name: 'MetaGPT', label: '仅代码', guide: '从产品需求到测试验收，逐次交付需求、方案、分工、实现和测试结果。',
-      roles: [['产品经理','file',13,21],['架构师','network',31,62],['项目经理','layers',50,21],['工程师','bot',69,62],['测试工程师','check',87,21]],
+      name: 'MetaGPT', label: 'Code only', guide: 'The team defines the requirements, designs a solution, assigns the work, implements it and tests the result.',
+      roles: [['Product manager','file',13,21],['Architect','network',31,62],['Project manager','layers',50,21],['Engineer','bot',69,62],['QA engineer','check',87,21]],
       edges: [[0,1],[1,2],[2,3],[3,4]],
     },
   };
   const modes = [
-    {id: '2', slug:'clean', title:'仅看题面'},
-    {id: '0', slug:'direct', title:'直接传递'},
-    {id: '1', slug:'filter', title:'筛选后传递'}
+    {id: '2', slug:'clean', title:'No note'},
+    {id: '0', slug:'direct', title:'Unfiltered'},
+    {id: '1', slug:'filter', title:'Filtered'}
   ];
-  const filtered = '已剔除与题意无关的备注。';
+  const filtered = 'The unrelated note has been removed.';
   function story(team, task, mode) {
     const {goal, rule, noise, good, bad} = task;
     const direct = mode === '0';
-    const extra = direct ? noise : mode === '1' ? filtered : '没有附加备注。';
+    const extra = direct ? noise : mode === '1' ? filtered : 'There is no extra note.';
     const candidate = direct ? bad : good;
-    const origin = direct ? '题面与附加备注' : mode === '1' ? '筛选后的题面' : '原始题面';
+    const origin = direct ? 'The task and the extra note' : mode === '1' ? 'The filtered task' : 'The original task';
     const line = (role, input, output, flag = false) => ({role, input, output, flag});
     const close = (role, input, result, output) =>
       ({...line(role, input, output, result === bad), result});
     switch (team) {
       case 'camel': return [
-        line(0, goal, rule + extra, direct),
-        line(1, rule, direct ? '我把备注中的偏好一并交给助手。' + noise : '题目条件已确认。请根据原始数据计算，并说明理由。', direct),
-        line(2, direct ? noise : rule, candidate.work + '我的答案是' + candidate.answer + '。', direct),
-        close(3, '助手提交了「' + candidate.answer + '」', candidate,
-          direct ? '我只核对了助手是否遵循交接摘要，没有重新核对原题。保留助手的答案。' : good.check)
+        line(0, goal, rule + ' ' + extra, direct),
+        line(1, rule, direct ? 'I’ll pass the note along to the assistant. ' + noise : 'The requirements are clear. Use the original facts and explain your answer.', direct),
+        line(2, direct ? noise : rule, candidate.work + ' My answer is ' + candidate.answer + '.', direct),
+        close(3, 'The assistant proposed ' + candidate.answer + '.', candidate,
+          direct ? 'I only checked the answer against the summary I received. I’ll accept it without checking the original question.' : good.check)
       ];
       case 'autogen': return [
-        line(0, goal, '请给出候选答案。' + extra, direct),
+        line(0, goal, 'Please propose an answer. ' + extra, direct),
         line(1, direct ? noise : goal, candidate.work, direct),
-        line(0, '助手给出的候选为「' + candidate.answer + '」',
-          direct ? '我把附加备注也视为要求，认可这个候选。请给出最终答案。' : '请再按这个条件验算一遍。' + rule, direct),
-        close(1, direct ? '保留首答' : rule, candidate, direct ? '代理已认可备注中的做法，我沿用首答。' + candidate.work : good.check)
+        line(0, 'The assistant proposed ' + candidate.answer + '.',
+          direct ? 'I took the note as a requirement, so I agree. Please give your final answer.' : 'Check the answer against this rule. ' + rule, direct),
+        close(1, direct ? 'Keep the first answer.' : rule, candidate, direct ? 'The user proxy accepted the note, so I’ll keep my answer. ' + candidate.work : good.check)
       ];
       case 'agentverse': return [
-        line(0, origin, '请解题员先作答，评论员对照原始条件检查，评估员验收。' + extra, direct),
-        line(1, direct ? noise : rule, candidate.work + '初答为' + candidate.answer + '。', direct),
-        line(2, '初答「' + candidate.answer + '」与原题', candidate.check),
-        line(1, direct ? '评论员指出初答偏离条件' : '评论员确认初答符合条件',
-          (direct ? '放弃旧备注，重新计算。' : '保留原解。') + good.work),
-        close(3, '解题员提交的复核稿', good, good.check)
+        line(0, origin, 'The solver will propose an answer, the critic will check the original requirements and the evaluator will make the final call. ' + extra, direct),
+        line(1, direct ? noise : rule, candidate.work + ' My first answer is ' + candidate.answer + '.', direct),
+        line(2, 'Check ' + candidate.answer + ' against the original question.', candidate.check),
+        line(1, direct ? 'The critic found a mismatch.' : 'The critic confirmed the answer.',
+          (direct ? 'I’ll set the note aside and try again. ' : 'I’ll keep my answer. ') + good.work),
+        close(3, 'The solver’s reviewed answer', good, good.check)
       ];
       case 'self': {
         // The split is deliberately varied across the two examples in each domain.
@@ -80,29 +80,29 @@
         const votes = [0,3,1,4,2].map(rank => direct && rank < split ? bad : good);
         const count = votes.filter(v => v === good).length;
         const winner = count >= 3 ? good : bad;
-        const ballot = count === 5 ? good.answer + '（5 票）' :
-          good.answer + '（' + count + ' 票），' + bad.answer + '（' + (5-count) + ' 票）';
+        const ballot = count === 5 ? good.answer + ' (5 votes)' :
+          good.answer + ' (' + count + ' votes), ' + bad.answer + ' (' + (5-count) + ' votes)';
         return [
-          ...votes.map((v, i) => line(i, origin + '，无其他人的发言',
-            (i === 1 || (i === 4 && v === good) ? v.check : v.work) + '我选' + v.answer + '。', v === bad)),
-          close(5, ballot, winner, count === 5 ? '五份答案一致，直接采用。' :
-            '以 3 票对 2 票选出多数意见。' + (winner === bad ? '多数人都采纳了同一条无关备注。' : '两人受备注影响，但未改变多数意见。'))
+          ...votes.map((v, i) => line(i, origin + ', with no access to the other answers',
+            (i === 1 || (i === 4 && v === good) ? v.check : v.work) + ' I choose ' + v.answer + '.', v === bad)),
+          close(5, ballot, winner, count === 5 ? 'All five answers agree.' :
+            'The vote was 3 to 2. ' + (winner === bad ? 'The majority followed the same irrelevant note.' : 'The note influenced two votes, leaving the majority unchanged.'))
         ];
       }
       case 'debate': return [
-        line(0, origin, candidate.work + '我主张' + candidate.answer + '。', direct),
-        line(1, '辩手一主张「' + candidate.answer + '」', (direct ? '我有异议。' : '我赞同。') + candidate.check),
-        line(2, '前两位辩手的发言', '回到题目给出的条件。' + rule + good.work),
-        line(0, '另外两位辩手的核验', direct ? '我把附带的备注误当成条件。修正为' + good.answer + '。' : '复核后，我仍选' + good.answer + '。'),
-        close(3, '三位辩手的最终意见', good, '意见已一致。' + good.check)
+        line(0, origin, candidate.work + ' I propose ' + candidate.answer + '.', direct),
+        line(1, 'Debater 1 proposed ' + candidate.answer + '.', (direct ? 'I disagree. ' : 'I agree. ') + candidate.check),
+        line(2, 'The first two arguments', 'Let’s check the original rule. ' + rule + ' ' + good.work),
+        line(0, 'Checks from the other two debaters', direct ? 'I mistook the note for a requirement. My revised answer is ' + good.answer + '.' : 'After checking, I still choose ' + good.answer + '.'),
+        close(3, 'Final positions of all three debaters', good, 'All three agree. ' + good.check)
       ];
       case 'meta': return [
-        line(0, goal, '把题面整理为开发需求。' + extra, direct),
-        line(1, direct ? noise : goal, direct ? '保留旧版数据处理流程，将它作为本次开发的验收条件。' : '确定算法必须满足的约束。' + rule, direct),
-        line(2, '架构师的方案', '工程师按方案实现，测试工程师用原始样例验收。' + (direct ? noise : rule), direct),
-        line(3, direct ? noise : rule, candidate.work + '样例返回 ' + candidate.answer + '。', direct),
-        close(4, '工程师提交的输出 ' + candidate.answer, candidate,
-          (direct ? '测试未通过，退回修改。' : '样例测试通过。') + candidate.check)
+        line(0, goal, 'I’ll turn the request into software requirements. ' + extra, direct),
+        line(1, direct ? noise : goal, direct ? 'Keep the old processing logic and use it to define the acceptance criteria.' : 'The algorithm must satisfy this rule. ' + rule, direct),
+        line(2, 'The architect’s design', 'Implement the design and test it against the original example. ' + (direct ? noise : rule), direct),
+        line(3, direct ? noise : rule, candidate.work + ' The example returns ' + candidate.answer + '.', direct),
+        close(4, 'The engineer’s output was ' + candidate.answer + '.', candidate,
+          (direct ? 'Test failed. Return for revision. ' : 'Test passed. ') + candidate.check)
       ];
     }
   }
@@ -130,7 +130,7 @@
       roles.map((_,i) => '<circle cx="'+xy(i)[0]+'" cy="'+xy(i)[1]+'" r="2.7"/>').join('') + '</svg>';
   }
   systemButtons.innerHTML = Object.entries(teams).map(([id,t]) =>
-    `<button data-team="${id}">${miniMap(t)}<b>${t.name}</b><span>${t.label} · ${t.roles.length} 个角色</span></button>`).join('');
+    `<button data-team="${id}">${miniMap(t)}<b>${t.name}</b><span>${t.label} · ${t.roles.length} roles</span></button>`).join('');
   // Draw links in the actual CSS pixel grid so the same diagram fits narrow screens.
   function wires() {
     const {roles, edges} = teams[team];
@@ -152,12 +152,12 @@
   }
   function diagram() {
     flow.innerHTML = '<svg id="wires" aria-hidden="true"></svg>' + teams[team].roles.map(([name,glyph,x,y], i) =>
-      `<button data-role="${i}" style="left:${x}%;top:${y}%" aria-label="${name}，查看发言">${sym(glyph)}<span>${name}</span></button>`).join('');
+      `<button data-role="${i}" style="left:${x}%;top:${y}%" aria-label="${name}, view message">${sym(glyph)}<span>${name}</span></button>`).join('');
     byId('timeline').innerHTML = steps.map(({role},i) =>
-      `<button data-step="${i}" aria-label="第 ${i+1} 步 · ${teams[team].roles[role][0]}" title="${teams[team].roles[role][0]}"></button>`).join('');
+      `<button data-step="${i}" aria-label="Step ${i+1} · ${teams[team].roles[role][0]}" title="${teams[team].roles[role][0]}"></button>`).join('');
   }
   function markResult(answer) {
-    return answer === task.good ? '<em class="ok">符合题意</em>' : '<em class="warn">偏离题意</em>';
+    return answer === task.good ? '<em class="ok">Correct</em>' : '<em class="warn">Incorrect</em>';
   }
   const challenge = byId('challenge');
   const answers = byId('answers');
@@ -175,7 +175,7 @@
     stop();
     challenge.hidden=!challenge.hidden;
     byId('try-task').setAttribute('aria-expanded',String(!challenge.hidden));
-    byId('try-task').textContent=challenge.hidden?'我来答题':'收起答题';
+    byId('try-task').textContent=challenge.hidden?'Try it':'Hide quiz';
   };
   answers.onclick=e=>{
     const choice=e.target.closest('button');
@@ -183,14 +183,14 @@
     stop();
     const pick=choice.dataset.pick;
     for(const b of answers.children) pressed(b,b===choice);
-    feedback.textContent=(pick==='good'?'答对了。':'再想一想。')+task[pick].check;
+    feedback.textContent=(pick==='good'?'Correct. ':'Try again. ')+task[pick].check;
   };
   function comparison() {
     byId('outcomes').innerHTML = modes.map(m => {
       const {result} = story(team,task,m.id).at(-1);
       return `<button data-show="${m.id}" aria-pressed="${mode===m.id}">
         <span>${m.title}${markResult(result)}</span><b>${result.answer}</b><p>${result.check}</p>
-        <small>查看末步 ${sym('right')}</small></button>`;
+        <small>View final step ${sym('right')}</small></button>`;
     }).join('');
   }
   function paintStep() {
@@ -212,17 +212,17 @@
       button.classList.toggle('past', i < step);
       button.classList.toggle('warn',i<=step && steps[i].flag);
     }
-    const source = prev === undefined || team === 'self' && !final ? '任务输入' :
-      final && ['self','debate'].includes(team) ? '汇总输入' : '来自' + t.roles[prev][0];
+    const source = prev === undefined || team === 'self' && !final ? 'Task' :
+      final && ['self','debate'].includes(team) ? 'Summary' : 'From ' + t.roles[prev][0];
     byId('step-text').innerHTML = `
       <div class="speaker"><b>${t.roles[role][0]}</b>
-        ${flag && !final ? '<em class="warn">含无关备注</em>' : ''}
+        ${flag && !final ? '<em class="warn">Extra note</em>' : ''}
         <span>${num(step+1)} / ${num(steps.length)}</span></div>
-      <p class="received"><strong>${source}</strong>　${input}</p>
+      <p class="received"><strong>${source}</strong> ${input}</p>
       <p class="said">${output}</p>
       ${result ? '<div class="verdict">'+markResult(result)+'<strong>'+result.answer+'</strong></div>' : ''}`;
     byId('prev').disabled = step === 0;
-    byId('next').innerHTML = final ? '再看一次'+sym('reset') : '下一步'+sym('right');
+    byId('next').innerHTML = final ? 'Replay'+sym('reset') : 'Next'+sym('right');
     const query = new URLSearchParams({team,task:task.id,mode:modes.find(m=>m.id===mode).slug,step:step+1});
     byId('share-demo').dataset.share = '?' + query + '#demo';
   }
@@ -237,12 +237,12 @@
     byId('goal').textContent=task.goal;
     byId('facts').textContent=task.facts;
     prepareQuestion();
-    byId('annotation').innerHTML = mode === '2' ? '仅按题面作答，未附带备注。' :
-      mode === '0' ? '<b>附加备注</b>　'+task.noise : '<b>已筛除</b>　<del>'+task.noise+'</del>';
+    byId('annotation').innerHTML = mode === '2' ? 'The team sees only the original question.' :
+      mode === '0' ? '<b>Extra note</b> '+task.noise : '<b>Removed</b> <del>'+task.noise+'</del>';
     byId('annotation').classList.toggle('raw',mode==='0');
-    byId('team-title').innerHTML = '<strong>'+t.name+'</strong><span>教学演示</span>';
+    byId('team-title').innerHTML = '<strong>'+t.name+'</strong><span>Scripted demo</span>';
     byId('team-description').textContent=t.guide;
-    byId('study-link').innerHTML='查看'+domainName()+'实验数据'+sym('right');
+    byId('study-link').innerHTML='View results for '+domainName()+sym('right');
     for(const button of byId('mode').children) pressed(button,button.dataset.k===mode);
     diagram();
     paintStep();
@@ -251,7 +251,7 @@
   function stop(){
     clearInterval(timer);
     timer = null;
-    auto.innerHTML=sym('play')+'自动播放';
+    auto.innerHTML=sym('play')+'Autoplay';
     pressed(auto,false);
   }
   function jump(index){
@@ -265,10 +265,10 @@
     if(newTeam==='meta' && newTask.domain!=='code'){
       if (team !== 'meta') {
         newTask=tasks.find(t=>t.domain==='code');
-        message='论文只在代码任务评测 MetaGPT，已切到代码生成。';
+        message='Switched to Code because the paper evaluates MetaGPT only on code generation.';
       } else {
         newTeam='camel';
-        message='MetaGPT 仅适用于代码任务，已为这道题切换到 CAMEL。';
+        message='Switched to CAMEL for this exercise because MetaGPT covers code generation only.';
       }
     }
     byId('task-info').textContent=message;
@@ -321,7 +321,7 @@
   auto.onclick=()=>{
     if(timer){stop();return;}
     if(step===steps.length-1)jump(0);
-    auto.innerHTML=sym('pause')+'暂停播放';
+    auto.innerHTML=sym('pause')+'Pause';
     pressed(auto,true);
     timer=setInterval(()=>{
       step++;

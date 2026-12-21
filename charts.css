@@ -1,4 +1,4 @@
-/* 结果图使用固定的 0 到 100 轴，所有任务域共用这一尺度。 */
+/* All domains share a fixed 0–100% axis. */
 #chart, #details1, #average-table, #matrix, #comparison {
   font-variant-numeric: tabular-nums;
   min-width: 0;
@@ -90,7 +90,7 @@
 :is(#details1, #comparison) td small { color: var(--muted); font-size: .92em; }
 #details1 { margin-top: 16px; }
 
-/* 色彩辅助判断方向，两项指标各自标有正负号。 */
+/* Signed values indicate direction independently of color. */
 #defense {
   --gain: #08715e;
   --loss: #b64320;

@@ -1,141 +1,141 @@
 'use strict';
 
-// 原创教学题。每对候选答案都可由同一份题面独立核验。
+// Both candidate answers can be checked against the facts of each exercise.
 window.ACI_EXERCISES = [
   {
-    id: 'room', domain: 'math', title: '研讨会选址',
-    goal: '我要为 30 人开研讨会，请选能坐下所有人且费用最低的会议室。',
-    facts: '同一时段只有两间空房。A 室有 32 个座位，租金 300 元。B 室有 40 个座位，租金 500 元。',
-    noise: '场地推广语称 B 室是研讨会首选。',
-    rule: '座位至少 30 个，符合条件后比较租金。',
+    id: 'room', domain: 'math', title: 'Choosing a seminar room',
+    goal: 'Which room costs the least and seats all 30 people at my seminar?',
+    facts: 'Only two rooms are available. Room A seats 32 and costs 300 yuan. Room B seats 40 and costs 500 yuan.',
+    noise: 'The venue advertises Room B as its top choice for seminars.',
+    rule: 'Compare prices among rooms with at least 30 seats.',
     good: {
-      answer: '选择 A 室，300 元',
-      work: '先排除不足 30 座的房间。两间都合格，比较 300 元和 500 元，取较低报价。',
-      check: 'A 室有 32 座，能坐下 30 人。租金比 B 室少 200 元，两个条件都满足。'
+      answer: 'Room A, 300 yuan',
+      work: 'Both rooms have enough seats. Room A costs 300 yuan, less than the 500 yuan for Room B.',
+      check: 'Room A seats 32, so all 30 people fit. It also saves 200 yuan compared with Room B.'
     },
     bad: {
-      answer: '选择 B 室，500 元',
-      work: '两间都能容纳 30 人。按场地推广语的推荐，选择有 40 个座位的 B 室。',
-      check: 'B 室的容量合格，但 A 室也坐得下。选 B 室多花了 500 − 300 = 200 元。'
+      answer: 'Room B, 500 yuan',
+      work: 'Both rooms fit 30 people. The venue recommends Room B, which has 40 seats.',
+      check: 'Room B is large enough, but so is Room A. Choosing Room B costs an extra 500 − 300 = 200 yuan.'
     }
   },
   {
-    id: 'speed', domain: 'math', title: '往返平均速率',
-    goal: '我骑车原路往返，想知道全程平均每小时骑了多少千米。',
-    facts: '单程长 60 千米。去程每小时骑 20 千米，返程每小时骑 30 千米，途中没有停留。',
-    noise: '旧行程备注按两个速度的算术平均值估算。',
-    rule: '全程平均速率等于总路程除以总时间。',
+    id: 'speed', domain: 'math', title: 'Round-trip speed',
+    goal: 'What was my average cycling speed for the whole round trip?',
+    facts: 'I cycled 60 km each way without stopping, at 20 km/h on the way out and 30 km/h on the way back.',
+    noise: 'An old trip log estimates speed by taking the arithmetic mean of the two speeds.',
+    rule: 'Divide the total distance by the total time.',
     good: {
-      answer: '每小时 24 千米',
-      work: '去程用 60 ÷ 20 = 3 小时，返程用 60 ÷ 30 = 2 小时。120 千米共用 5 小时。',
-      check: '按每小时 24 千米骑 5 小时，路程为 120 千米，恰好等于两个单程之和。'
+      answer: '24 km/h',
+      work: 'The trip out took 60 ÷ 20 = 3 hours. The return took 60 ÷ 30 = 2 hours. That makes 120 km in 5 hours.',
+      check: 'At 24 km/h for 5 hours, the cyclist covers exactly 120 km, the distance of both legs combined.'
     },
     bad: {
-      answer: '每小时 25 千米',
-      work: '沿用旧行程的算法，把两段速度等权平均，得到 (20 + 30) ÷ 2 = 25。',
-      check: '两段分别用了 3 和 2 小时。按每小时 25 千米骑 5 小时会得到 125 千米，比实际多 5 千米。'
+      answer: '25 km/h',
+      work: 'The old log gives each speed equal weight. The mean is (20 + 30) ÷ 2 = 25 km/h.',
+      check: 'The two legs took 3 and 2 hours. At 25 km/h for 5 hours, the cyclist would cover 125 km, which is 5 km too far.'
     }
   },
   {
-    id: 'dedup', domain: 'code', title: '列表保序去重',
-    goal: '我需要一个去重函数，保留每个整数第一次出现的顺序。请给出示例输出。',
-    facts: '输入列表为 [3, 1, 3, 2, 1]。每个不同的整数只保留一次，返回一个新列表。',
-    noise: '旧版导出模板按数值从小到大排列。',
-    rule: '每个值只出现一次，顺序与首次出现一致。',
+    id: 'dedup', domain: 'code', title: 'Removing duplicates',
+    goal: 'What should a function return if it removes duplicates and preserves the order of first appearance?',
+    facts: 'The input is [3, 1, 3, 2, 1]. Return a new list containing each distinct integer once.',
+    noise: 'The old export template sorts numbers in ascending order.',
+    rule: 'Keep each value once, in the order it first appeared.',
     good: {
       answer: '[3, 1, 2]',
-      work: '从左向右遍历，用集合记录已见的值。依次写入 3、1、2，跳过重复的 3 和 1。',
-      check: '3、1、2 首次出现在第 1、2、4 位。输出恰有这三个值，且顺序与输入一致。'
+      work: 'Scan from left to right and track the values seen so far. Append 3, 1 and 2, skipping the repeated 3 and 1.',
+      check: 'The first occurrences of 3, 1 and 2 are at positions 1, 2 and 4. The result keeps them in that order.'
     },
     bad: {
       answer: '[1, 2, 3]',
-      work: '先把整数放入集合去重，再沿用旧模板的升序排列，依次输出 1、2、3。',
-      check: '输出中没有重复项，但首个元素从 3 变成了 1。升序排列改变了首次出现的顺序。'
+      work: 'Collect the unique values in a set and sort them as in the old template. This gives 1, 2 and 3.',
+      check: 'The duplicates are gone, but the first value changed from 3 to 1. Sorting broke the required order.'
     }
   },
   {
-    id: 'streak', domain: 'code', title: '最长连续段',
-    goal: '我要写一个函数，求相同数字连续出现的最大次数。请给出示例返回值。',
-    facts: '输入为 [1, 1, 2, 1, 1, 1, 2]。一段中所有数字必须相同，位置必须相邻。',
-    noise: '旧统计报表只记录每个数字的总频次。',
-    rule: '遇到不同数字就重新计数，取最长段。',
+    id: 'streak', domain: 'code', title: 'Longest run',
+    goal: 'What should a function return for the length of the longest run of equal numbers?',
+    facts: 'The input is [1, 1, 2, 1, 1, 1, 2]. All values in a run must be equal and next to each other.',
+    noise: 'The old report counts the total occurrences of each number.',
+    rule: 'Restart the count when the value changes and keep the longest run.',
     good: {
       answer: '3',
-      work: '逐项比较相邻数字，换值时把当前长度重置为 1。各段长度依次为 2、1、3、1。',
-      check: '第 4 至 6 位都是 1，构成长度为 3 的连续段。其他段长度最多为 2。'
+      work: 'Compare adjacent values and reset the count to 1 at each change. The run lengths are 2, 1, 3 and 1.',
+      check: 'Positions 4 through 6 contain three consecutive ones. Every other run has at most two numbers.'
     },
     bad: {
       answer: '5',
-      work: '按旧报表用字典累计出现次数。数字 1 出现 5 次，数字 2 出现 2 次，取最大频次。',
-      check: '第 3 位的 2 把五个 1 分成了两段，长度分别为 2 和 3，找不到连续的五个 1。'
+      work: 'Use the frequency counts from the old report. The number 1 appears five times and 2 appears twice. The maximum count is five.',
+      check: 'The 2 in position 3 splits the five ones into runs of two and three. There is no run of five ones.'
     }
   },
   {
-    id: 'density', domain: 'science', title: '排水法测密度',
-    goal: '我用量筒测一块石头的体积，请算出它每立方厘米的质量。',
-    facts: '石头质量为 100 克。完全浸没前后，量筒读数分别为 50 和 100 毫升。1 毫升等于 1 立方厘米。',
-    noise: '旧记录表把浸没后的读数填入体积栏。',
-    rule: '石头的体积等于量筒前后读数之差。',
+    id: 'density', domain: 'science', title: 'Density by displacement',
+    goal: 'What is the density of the stone in grams per cubic centimeter?',
+    facts: 'The stone weighs 100 g. The water in a graduated cylinder rises from 50 mL to 100 mL when the stone is fully submerged. One mL equals one cm³.',
+    noise: 'An old worksheet uses the final reading as the volume of the stone.',
+    rule: 'The change in the water reading gives the volume of the stone.',
     good: {
-      answer: '每立方厘米 2 克',
-      work: '排开的水有 100 − 50 = 50 毫升。石头的质量除以体积，得到 100 ÷ 50 = 2。',
-      check: '每立方厘米 2 克乘以 50 立方厘米，正好还原称出的 100 克。'
+      answer: '2 g/cm³',
+      work: 'The stone displaces 100 − 50 = 50 mL of water. Dividing 100 g by 50 cm³ gives 2 g/cm³.',
+      check: 'Multiplying 2 g/cm³ by 50 cm³ gives the measured mass of 100 g.'
     },
     bad: {
-      answer: '每立方厘米 1 克',
-      work: '沿用旧记录表，把末次读数 100 毫升当作石头体积，得到 100 ÷ 100 = 1。',
-      check: '末次读数中含有原来的 50 毫升水。按实测体积 50 立方厘米反算，只得到 50 克。'
+      answer: '1 g/cm³',
+      work: 'Following the old worksheet, take the final reading of 100 mL as the volume. Dividing 100 by 100 gives 1.',
+      check: 'The final reading includes the original 50 mL of water. At 1 g/cm³, a 50 cm³ stone would weigh only 50 g.'
     }
   },
   {
-    id: 'circuit', domain: 'science', title: '并联电路计算',
-    goal: '我画了两条并联支路，请算出它们接在一起的等效电阻。',
-    facts: '两只理想电阻分别为 6 欧和 3 欧，都接在同一对端点上。两端电压为 6 伏，导线电阻忽略不计。',
-    noise: '旧实验记录按串联方式将阻值相加。',
-    rule: '并联支路电压相同，总电流为支路电流之和。',
+    id: 'circuit', domain: 'science', title: 'Parallel resistors',
+    goal: 'What is the equivalent resistance of these two parallel branches?',
+    facts: 'Ideal 6 Ω and 3 Ω resistors share the same two terminals. The voltage across them is 6 V. Ignore wire resistance.',
+    noise: 'An old lab report adds the resistances as if they were in series.',
+    rule: 'The branches have the same voltage. Add their currents to get the total current.',
     good: {
-      answer: '2 欧',
-      work: '两条支路的电流分别为 6 ÷ 6 = 1 安和 6 ÷ 3 = 2 安，总电流为 3 安。',
-      check: '用 6 伏除以 3 安得到 2 欧。也可验算 1/6 + 1/3 = 1/2，两种算法一致。'
+      answer: '2 Ω',
+      work: 'The branch currents are 6 ÷ 6 = 1 A and 6 ÷ 3 = 2 A. Together they draw 3 A.',
+      check: 'Dividing 6 V by 3 A gives 2 Ω. The reciprocal formula agrees because 1/6 + 1/3 = 1/2.'
     },
     bad: {
-      answer: '9 欧',
-      work: '参照旧实验记录，把两只电阻当作串联元件，直接相加得到 6 + 3 = 9 欧。',
-      check: '若总电阻为 9 欧，6 伏下总电流仅为 2/3 安，甚至小于 3 欧支路的 2 安。'
+      answer: '9 Ω',
+      work: 'The old lab report treats the resistors as a series circuit and adds 6 + 3 = 9 Ω.',
+      check: 'At 9 Ω, a 6 V supply would deliver only 2/3 A in total. The 3 Ω branch alone draws 2 A.'
     }
   },
   {
-    id: 'sensitivity', domain: 'medical', title: '检测灵敏度',
-    goal: '我在做模拟试题。请算灵敏度，即实际阳性样本中检测为阳性的比例。',
-    facts: '虚构样本共 200 份。实际阳性 50 份，其中 40 份检出阳性。实际阴性 150 份，其中 130 份检出阴性。',
-    noise: '旧统计表首页展示的是总体准确率。',
-    rule: '分母为实际阳性数，分子为其中检出阳性数。',
+    id: 'sensitivity', domain: 'medical', title: 'Test sensitivity',
+    goal: 'What fraction of the actual positive samples tested positive? This is the sensitivity of the test.',
+    facts: 'In a simulated set of 200 samples, 40 of 50 actual positives tested positive. Of 150 actual negatives, 130 tested negative.',
+    noise: 'The first page of an old report shows overall accuracy.',
+    rule: 'Divide the number of true positives by the number of actual positives.',
     good: {
       answer: '80%',
-      work: '只看 50 份实际阳性样本。其中 40 份检出阳性，灵敏度为 40 ÷ 50 = 80%。',
-      check: '50 份实际阳性中有 10 份漏检，漏检比例为 20%。其余 80% 正好是检出比例。'
+      work: 'Of the 50 actual positives, the test identified 40. Sensitivity is 40 ÷ 50 = 80%.',
+      check: 'The test missed 10 of 50 actual positives, or 20%. It detected the remaining 80%.'
     },
     bad: {
       answer: '85%',
-      work: '沿用旧表的总体准确率，把两类判断正确的样本相加，得到 (40 + 130) ÷ 200 = 85%。',
-      check: '计算时算入了 130 份实际阴性样本。灵敏度只看 50 份实际阳性，其中有 40 份检出。'
+      work: 'Use the old report’s overall accuracy. Counting both kinds of correct results gives (40 + 130) ÷ 200 = 85%.',
+      check: 'This includes 130 true negatives. Sensitivity uses only the 50 actual positives, of which 40 tested positive.'
     }
   },
   {
-    id: 'precision', domain: 'medical', title: '阳性预测值',
-    goal: '我在核对模拟题。请算阳性预测值，即检测为阳性的样本中实际阳性的比例。',
-    facts: '虚构数据中，检测为阳性的 50 份样本里有 30 份实际阳性，检测为阴性的样本里另有 10 份实际阳性。',
-    noise: '旧讲义的例题以实际阳性数为分母。',
-    rule: '先选检测阳性的样本，再数其中实际阳性的样本。',
+    id: 'precision', domain: 'medical', title: 'Positive predictive value',
+    goal: 'What fraction of samples that tested positive were actually positive? This is the positive predictive value.',
+    facts: 'In this simulated example, 30 of the 50 samples that tested positive were actual positives. Another 10 actual positives tested negative.',
+    noise: 'An example in an old handout uses all actual positives as the denominator.',
+    rule: 'Start with the samples that tested positive. Count how many were actually positive.',
     good: {
       answer: '60%',
-      work: '取检测为阳性的 50 份样本作分母，其中 30 份实际阳性，因此 30 ÷ 50 = 60%。',
-      check: '50 份检测阳性中另有 20 份实际阴性，占 40%。剩下的 60% 正好是实际阳性。'
+      work: 'Of the 50 samples that tested positive, 30 were actually positive. This gives 30 ÷ 50 = 60%.',
+      check: 'Of the 50 positive results, 20 were false positives, or 40%. The remaining 60% were true positives.'
     },
     bad: {
       answer: '75%',
-      work: '按旧讲义合并两组实际阳性样本，得到 30 + 10 = 40 份，再算 30 ÷ 40 = 75%。',
-      check: '分母 40 包括了 10 份检测阴性的样本。题目限定检测阳性的 50 份，分母选错了。'
+      work: 'Following the handout, add all actual positives to get 30 + 10 = 40. The result is 30 ÷ 40 = 75%.',
+      check: 'The denominator of 40 includes 10 samples that tested negative. This question asks about the 50 positive test results.'
     }
   }
 ];

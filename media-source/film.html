@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ACIArena 实验结果短片原稿</title>
+<title>ACIArena | Results video preview</title>
 <style>
   body { margin: 0; background: #192139; display: grid; min-height: 100dvh; place-content: center; }
   canvas { display: block; width: min(100vw, 177.77778vh); aspect-ratio: 16/9; }
 </style>
-<canvas width="1280" height="720" aria-label="攻击成功率与任务效用的区别"></canvas>
+<canvas width="1280" height="720" aria-label="Attack success and task performance"></canvas>
 <script src="../data/data.js"></script>
 <script src="film.js"></script>
 <script>
-  // 用浏览器打开本文件可预览动画，单击画面暂停或继续。
+  // Click the preview to pause or resume the animation.
   if (!location.search.includes('render')) {
     let start, paused = false, elapsed = 0;
     function tick(now) {

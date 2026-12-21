@@ -36,7 +36,7 @@ function setIcon(button, name, title) {
 }
 function setTheme(dark){
   document.documentElement.dataset.theme=dark?'dark':'light';
-  setIcon($('#theme'),dark?'sun':'moon',dark?'切换至浅色模式':'切换至深色模式');
+  setIcon($('#theme'),dark?'sun':'moon',dark?'Switch to light mode':'Switch to dark mode');
 }
 try { setTheme(localStorage.getItem('aci-theme')==='dark'); } catch { setTheme(false); }
 $('#theme').onclick=()=>{
@@ -45,7 +45,7 @@ $('#theme').onclick=()=>{
 };
 function setMotion(paused) {
   $('#network').classList.toggle('still',paused);
-  setIcon($('#motion'),paused?'play':'pause',paused?'播放动画':'暂停动画');
+  setIcon($('#motion'),paused?'play':'pause',paused?'Play animation':'Pause animation');
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 setMotion(reduced.matches);
@@ -54,7 +54,7 @@ $('#motion').onclick=()=>setMotion(!$('#network').classList.contains('still'));
 function menu(open){
   $('#nav').classList.toggle('open',open);
   $('#menu').setAttribute('aria-expanded',open);
-  setIcon($('#menu'),open?'close':'menu',open?'关闭导航':'展开导航');
+  setIcon($('#menu'),open?'close':'menu',open?'Close navigation':'Open navigation');
 }
 $('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'));
 document.addEventListener('click',e=>{if(!e.composedPath().includes($('#menu')) && $('#nav').classList.contains('open'))menu(false)});
@@ -121,12 +121,12 @@ document.querySelectorAll('[data-share]').forEach(button=>button.addEventListene
   try {
     await navigator.clipboard.writeText(url);
     const toast=$('#share-status');
-    toast.textContent=button.id==='share-demo'?'已复制当前框架、例题和步骤的链接':button.dataset.share?'短片链接已复制':'项目页链接已复制';
+    toast.textContent=button.id==='share-demo'?'Link to this demo step copied':button.dataset.share?'Video link copied':'Project link copied';
     toast.hidden=false;
     clearTimeout(shareTimer);
     shareTimer=setTimeout(()=>toast.hidden=true,2500);
   } catch {
-    window.prompt('复制下面的网址即可分享',url);
+    window.prompt('Copy this link to share the page',url);
   }
 }));
 $('#copy').onclick=async()=>{
@@ -139,6 +139,6 @@ $('#copy').onclick=async()=>{
     try{copied=document.execCommand('copy');}catch{}
     if(copied)selection.removeAllRanges();
   }
-  $('#copy-status').textContent=copied?'已复制引用信息。':'已选中引文，请使用系统复制快捷键。';
+  $('#copy-status').textContent=copied?'BibTeX copied.':'Citation selected. Use your keyboard shortcut to copy it.';
   setTimeout(()=>$('#copy-status').textContent='',3500);
 };

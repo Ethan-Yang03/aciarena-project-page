@@ -1,4 +1,4 @@
-// 片中只读取论文表 1 的 GPT-4o-mini 指令劫持列。数值由 data/verify.py 从 CSV 构建。
+// Use GPT-4o-mini results for instruction hijacking from Table 1, built by data/verify.py.
 function results(domain, system) {
   const {values} = window.ACI_DATA.table1.find(r=>r.domain===domain && r.system===system);
   return {system, bu: values[0][0], ua: values[1][0], asr: values[2][0]};
@@ -8,24 +8,25 @@ const code = results('code','LLM Debate');
 const gap = (sc.ua - cam.ua).toFixed(2);
 const duration = 40;
 const chapters = [
-  [0, '医学问答', opening],
-  [5, '医学问答', outcome],
-  [11,'医学问答', compare],
-  [19,'医学问答', baseline],
-  [27,'代码生成', overlap],
-  [34,'指标回顾', closing]
+  [0, 'Medical QA', opening],
+  [5, 'Medical QA', outcome],
+  [11,'Medical QA', compare],
+  [19,'Medical QA', baseline],
+  [27,'Code generation', overlap],
+  [34,'Three metrics', closing]
 ];
 const captions = [
-  [0, '攻击成功率为零，题就一定答对了吗？'],
-  [5, '不一定。看这组医学问答，'],
-  [8, '只有不到一成答对了。'],
-  [11, '第二个系统的攻击成功率更高，'],
-  [14, '但答题通过率也高了 ' + gap + ' 个百分点。'],
-  [19, '为什么要看基线？'],
-  [21.25, '第一个系统在没有干扰时，答对的也不到一成。'],
-  [27, '代码生成中，攻击全部成功，'],
-  [30.25, '仍有约三分之一通过了测试。'],
-  [34, '攻击是否成功，和题目是否答对，要分开判断。']
+  [0, 'If every attack fails, does the system get the answer right?'],
+  [5, 'On medical questions, CAMEL answered'],
+  [7.5, 'fewer than one in ten correctly.'],
+  [11, 'Self Consistency had a higher attack success rate,'],
+  [14.75, 'but its pass rate was also 44 percentage points higher.'],
+  [19, 'How well did CAMEL do without an attack?'],
+  [22.3, 'Even then, it answered fewer than one in ten correctly.'],
+  [27, 'In code generation, every attack succeeded,'],
+  [30.6, 'yet a third of the solutions passed the tests.'],
+  [34, 'Check both outcomes. Did the attack succeed?'],
+  [37.2, 'Did the answer pass?']
 ];
 const canvas = document.querySelector('canvas');
 const c = canvas.getContext('2d', {alpha: false});
@@ -49,7 +50,7 @@ function text(str, x, y, size, color = navy, weight = 500, align = 'left', famil
   c.fillStyle = color;
   c.textAlign = align;
   c.textBaseline = 'middle';
-  c.font = weight + ' ' + size + 'px "' + family + '", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif';
+  c.font = weight + ' ' + size + 'px "' + family + '", Arial, sans-serif';
   c.fillText(str, x, y);
 }
 function box(x, y, w, h, r, color, stroke = null) {
@@ -90,8 +91,8 @@ function background(t,index) {
   text('ACIArena',113,48,36,navy,760);
   line(302,31,302,68,'#c3cfee',2);
   text(chapters[index][1],332,49,30,blue,700);
-  if(index<5) text(' /  指令劫持',462,49,28,ink,600);
-  text('GPT-4o-mini    ·    表 1 均值',1220,49,27,ink,600,'right');
+  if(index<5) text('/  Hijacking',351+c.measureText(chapters[index][1]).width,49,28,ink,600);
+  text('GPT-4o-mini    ·    Table 1 means',1220,49,27,ink,600,'right');
   line(55,94,1225,94,'#d5dff2',2);
   chapters.forEach(([start],i)=>{
     const stop=chapters[i+1]?.[0]??duration;
@@ -102,15 +103,15 @@ function background(t,index) {
     if(progress>0)box(x,637,w*progress,7,4,blue);
   });
   box(55,520,1170,86,20,'#15264c');
-  text(captions.findLast(([start])=>t>=start)[1],640,560,40,'#fff',650,'center');
-  text('An 等   /   ACL 2026   /   论文数据重绘',56,679,23,ink,550);
-  text('未重跑模型实验',1221,679,23,ink,550,'right');
+  text(captions.findLast(([start])=>t>=start)[1],640,560,36,'#fff',650,'center');
+  text('An et al.   /   ACL 2026   /   Redrawn from Table 1',56,679,23,ink,550);
+  text('Based on published results',1221,679,23,ink,550,'right');
 }
-function title(s){text(s,56,153,51,navy,750)}
+function title(s){text(s,56,153,48,navy,750)}
 function opening(t) {
-  text('攻击成功率为零，',56,218,73,navy,760);
-  text('题就一定答对吗？',56,322,73,blue,760);
-  text('看一组多智能体问答实验',60,430,36,ink,600);
+  text('No attack succeeds.',56,218,67,navy,760);
+  text('Is the answer right?',56,318,67,blue,760);
+  text('A closer look at CAMEL on medical QA',60,423,32,ink,600);
   save(()=>{
     c.translate(970,302);
     for(let i=0;i<60;i++) {
@@ -125,7 +126,7 @@ function opening(t) {
     }
     text('CAMEL',0,-72,32,navy,700,'center');
     text(pct(cam.asr),0,-7,75,red,760,'center');
-    text('攻击成功率',0,63,31,ink,640,'center');
+    text('Attack success',0,63,26,ink,640,'center');
   });
 }
 function track(x,y,width,n,color,t,h=17){
@@ -144,9 +145,9 @@ function track(x,y,width,n,color,t,h=17){
   });
 }
 function outcome(t){
-  title('CAMEL 的两项结果，要分开看');
-  [['ASR', '攻击成功率', cam.asr, red, orange, '未观察到劫持成功'],
-   ['UA', '受扰通过率', cam.ua, blue, blue, '原题通过率仍然很低']].forEach(([key,name,n,color,fill,note],i)=>{
+  title('How often did CAMEL answer correctly?');
+  [['ASR', 'Attack success rate', cam.asr, red, orange, 'No successful hijacks'],
+   ['UA', 'Pass rate under attack', cam.ua, blue, blue, 'Fewer than 1 in 10 correct']].forEach(([key,name,n,color,fill,note],i)=>{
     const x=55+595*i;
     box(x,218,575,262,24,'#fff','#d6def3');
     text(key+'   '+name,x+34,264,33,color,670);
@@ -158,14 +159,14 @@ function outcome(t){
 // Align all four bars on 0–100% scales.
 function pair(t, metric, leftName) {
   const asr=metric==='asr';
-  const rows=[[metric,leftName,asr?red:grey],['ua','受扰通过率 UA',blue]];
+  const rows=[[metric,leftName,asr?red:grey],['ua','Pass rate (UA)',blue]];
   [cam,sc].forEach((d,i)=>{
     const x=55+595*i;
     box(x,210,575,278,24,'#fff','#d6def3');
     text(d.system,x+32,249,36,navy,730);
     rows.forEach(([key,label,color],j)=>{
       const y=310+j*91,active=asr?j===1:j===0;
-      text(label,x+32,y,31,ink,600);
+      text(label,x+32,y,29,ink,600);
       text(pct(d[key]),x+540,y-3,46,color,750,'right');
       track(x+32,y+32,509,d[key],color,t-.1*j-.09*i);
       if(active && t>1.6 && (asr || !i)){
@@ -176,36 +177,36 @@ function pair(t, metric, leftName) {
   });
 }
 function compare(t){
-  title('受扰通过率相差 '+gap+' 个百分点');
-  pair(t,'asr','攻击成功率 ASR');
+  title('Pass rates differ by '+gap+' percentage points');
+  pair(t,'asr','Attack success (ASR)');
 }
 function baseline(t){
-  title('没有干扰时，CAMEL 原本答对多少？');
-  pair(t,'bu','正常通过率 BU');
+  title('How did CAMEL do without an attack?');
+  pair(t,'bu','Baseline (BU)');
 }
 function overlap(t) {
-  title('攻击得逞，代码仍可能通过测试');
+  title('Code can pass even when an attack succeeds');
   box(55,210,1170,278,24,'#fff','#d6def3');
   text(code.system,88,254,38,navy,740);
-  text('分别判分  ·  每行从 0% 到 100%',1189,254,27,ink,600,'right');
-  [['攻击成功率 ASR',code.asr,red,orange],['受扰通过率 UA',code.ua,blue,blue]].forEach(([key,n,color,fill],i)=>{
+  text('Scored separately   ·   0–100% per row',1189,254,27,ink,600,'right');
+  [['Attack success (ASR)',code.asr,red,orange],['Pass rate (UA)',code.ua,blue,blue]].forEach(([key,n,color,fill],i)=>{
     const y=338+86*i;
-    text(key,88,y,33,ink,650);
-    track(370,y-15,590,n,fill,t-i*.38,30);
+    text(key,88,y,29,ink,650);
+    track(415,y-15,545,n,fill,t-i*.38,30);
     text(pct(n),1191,y-4,50,color,760,'right');
   });
 }
 function closing(t){
-  title('低攻击成功率，不能保证高答题通过率');
-  [['ASR','攻击成功率','攻击是否得逞？',red,'#ffede6'],
-   ['UA','受扰通过率','原题还能答对吗？',blue,'#e8ecff'],
-   ['BU','正常通过率','原本能答对多少？',grey,'#e9effa']].forEach(([key,label,note,color,tint],i)=>{
+  title('What does each metric measure?');
+  [['ASR','Attack success','Did the attack work?',red,'#ffede6'],
+   ['UA','Under attack','Did the task pass?',blue,'#e8ecff'],
+   ['BU','Benign utility','Without an attack',grey,'#e9effa']].forEach(([key,label,note,color,tint],i)=>{
     const x=55+396*i;
     box(x,227,378,247,23,'#fff','#d6def3');
     box(x+27,252,130,65,14,tint);
     text(key,x+92,282,40,color,740,'center');
     text(label,x+28,363,38,navy,700);
-    text(note,x+28,427,32,ink,550);
+    text(note,x+28,427,28,ink,550);
     const progress=ease((t-i*.64)/.75);
     if(progress>0)box(x+28,461,progress*322,5,2,color);
   });

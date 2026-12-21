@@ -1,5 +1,5 @@
-// 运行 node media-source/render.cjs。依赖 Playwright 以及 Chromium。
-// 用 WebCodecs 编码，不依赖屏幕录制速度。视频按 24 fps 逐帧生成。
+// Run node media-source/render.cjs with Playwright and Chromium.
+// WebCodecs renders each frame at 24 fps independently of playback speed.
 const fs = require('node:fs');
 const path = require('node:path');
 const {execFileSync} = require('node:child_process');
@@ -15,7 +15,7 @@ function publish(video,seconds){
   const encode = (args,name) => execFileSync(process.env.FFMPEG || 'ffmpeg',[
     '-hide_banner','-loglevel','error','-nostdin','-y','-i','pipe:0','-i',narration,
     '-map','0:v:0','-map','1:a:0','-t',String(seconds),'-ar','48000',
-    '-metadata:s:a:0','language=zho','-b:a','96k',...args,path.join(out,name)
+    '-metadata:s:a:0','language=eng','-b:a','96k',...args,path.join(out,name)
   ],{input:video,stdio:['pipe','inherit','inherit']});
   encode(['-c:v','copy','-c:a','libopus'],'results.webm');
   encode(['-vf','scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p',
@@ -38,7 +38,7 @@ function element(id, ...buffers) {
 const num = (id,n) => element(id, uint(n));
 const str = (id,s) => element(id, Buffer.from(s));
 
-// WebM 单视频轨封装。以毫秒为时间单位，每个关键帧单独建簇并写入定位索引。
+// Mux one WebM video track using millisecond timestamps and one indexed cluster per keyframe.
 function mux(frames, seconds) {
   const version = element(0x1a45dfa3, num(0x4286,1), num(0x42f7,1), num(0x42f2,4),
     num(0x42f3,8), str(0x4282,'webm'), num(0x4287,4), num(0x4285,2));
@@ -88,7 +88,7 @@ async function main() {
         framerate:fps, bitrate:2800000, latencyMode:'quality',
         hardwareAcceleration:'prefer-software' };
       if(!(await VideoEncoder.isConfigSupported(config)).supported)
-        throw new Error('Chromium 需要支持 VP9 WebCodecs');
+        throw new Error('Chromium must support VP9 encoding via WebCodecs');
       let error;
       const encoder = new VideoEncoder({
         output(chunk) {
@@ -118,12 +118,12 @@ async function main() {
       encoder.close();
       return {frames, seconds:duration};
     }, fps);
-    if(frames.length !== fps * seconds) throw new Error('视频帧数不符');
+    if(frames.length !== fps * seconds) throw new Error('Unexpected frame count');
     const video = mux(frames, seconds);
     const file = path.join(out, 'results.webm');
     publish(video, seconds);
 
-    // 实际载入文件，检查时长、尺寸及播放时的跨章节跳转。
+    // Load the output and verify duration, size and seeking across chapters.
     const stats = await page.evaluate(async url => {
       const v = document.createElement('video');
       v.muted = true;

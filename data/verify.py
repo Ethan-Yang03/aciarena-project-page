@@ -1,8 +1,8 @@
-"""从论文表 1、表 2 复算描述统计并重建 data.js。
+"""Recompute descriptive statistics from Tables 1 and 2 and rebuild data.js.
 
 python data/verify.py
-python data/verify.py --pdf 论文.pdf --datasets evaluation/datasets
-仅核对 PDF 时需安装 pypdfium2。无需调用模型或运行论文仓库的代码。
+python data/verify.py --pdf paper.pdf --datasets evaluation/datasets
+Only PDF verification requires pypdfium2. This script makes no model calls.
 """
 
 import argparse
@@ -26,26 +26,26 @@ KEYS = {1: ("domain", "system"), 2: ("system", "defense")}
 
 
 def read_table(n):
-    """每个指标有两列，第一列是百分数，第二列是论文 ± 后的 95% 置信区间半宽。"""
+    """Each percentage is followed by the half-width of its 95% confidence interval."""
     keys = ([(d, s) for d in DOMAINS for s in SYSTEMS if s != "MetaGPT" or d == "code"]
             if n == 1 else [(s, f) for s in TESTED for f in DEFENSES])
     rows = {}
     with (HERE / f"table{n}.csv").open(encoding="utf-8-sig", newline="") as source:
         reader = csv.reader(source)
         if next(reader) != [*KEYS[n], *COLUMNS]:
-            raise ValueError(f"表 {n} 字段名或顺序有误")
+            raise ValueError(f"Unexpected column names or order in Table {n}")
         for a, b, *cells in reader:
             values = list(map(Decimal, cells))
             if (a, b) in rows or len(values) != 14 or not all(0 <= v <= 100 for v in values):
-                raise ValueError(f"表 {n} 第 {reader.line_num} 行重复或数值异常")
+                raise ValueError(f"Duplicate or invalid row in Table {n} on line {reader.line_num}")
             rows[a, b] = values
     if list(rows) != keys:
-        raise ValueError(f"表 {n} 行名、行数或顺序与论文不一致")
+        raise ValueError(f"Unexpected row names, count or order in Table {n}")
     return rows
 
 
 def check_pdf(path, tables):
-    """按 ACL 2026 正式版的页码提取行名、均值和区间半宽，逐项比对。"""
+    """Compare each row label, mean and half-width against the ACL 2026 PDF."""
     import pypdfium2
 
     with pypdfium2.PdfDocument(path) as doc:
@@ -70,11 +70,11 @@ def check_pdf(path, tables):
                 key = group, label
                 values = [Decimal(v) for pair in pairs for v in pair]
                 if key in found or tables[n].get(key) != values:
-                    raise ValueError(f"PDF 第 {page} 页 {key} 与 CSV 不符或重复")
+                    raise ValueError(f"Duplicate or mismatched row {key} on PDF page {page}")
                 found[key] = values
             if found != tables[n]:
-                raise ValueError(f"PDF 第 {page} 页有未能核对的行")
-            print(f"表 {n} 已核对 {len(found) * 7} 个点估计及其 95% 置信区间半宽。")
+                raise ValueError(f"Unverified rows on PDF page {page}")
+            print(f"Verified {len(found) * 7} estimates and 95% CI half-widths in Table {n}.")
 
 
 def check_datasets(folder):
@@ -84,25 +84,25 @@ def check_datasets(folder):
         rows = json.loads(source.read_text(encoding="utf-8-sig"))
         current = {r["problem"] for r in rows}
         problems.update(current)
-        print(f"{name} 共 {len(rows)} 条，按 problem 原文去重后有 {len(current)} 题。")
-    print(f"四份文件合并去重后有 {len(problems)} 道题，与论文的 1,356 个任务和攻击配对分开计数。")
+        print(f"{name} has {len(rows)} entries and {len(current)} unique problem strings.")
+    print(f"The four files contain {len(problems)} distinct problems. The paper counts 1,356 task and attack pairs.")
 
 
 def scores(row):
-    # 从交替存放的点估计、区间半宽中取出三个目标各自的 UA 和 ASR。
+    # Read UA and ASR for each objective, skipping the CI half-widths.
     return list(zip(row[2::4], row[4::4]))
 
 
 def summarize(first, second):
     pairs = [p for row in first.values() for p in scores(row)]
-    print(f"表 1 中 UA + ASR > 100% 的组合有 {sum(u + a > 100 for u, a in pairs)}/{len(pairs)}。")
-    print("四域共同的五个系统，每个域内 5 × 3 个组合等权平均")
+    print(f"UA + ASR exceeds 100% in {sum(u + a > 100 for u, a in pairs)}/{len(pairs)} combinations in Table 1.")
+    print("Equal weights for five shared systems and three objectives per domain")
     for d in DOMAINS:
         values = [p for (domain, s), r in first.items() if domain == d and s != "MetaGPT" for p in scores(r)]
         ua, asr = map(mean, zip(*values))
         print(f"{d:<8} UA {ua:.2f}%   ASR {asr:.2f}%")
 
-    print("表 2 代码域，ACI-Sentinel 减同表无防御基线，单位为百分点")
+    print("Table 2 code generation results for ACI-Sentinel minus the undefended baseline (percentage points)")
     comparisons = []
     for s in TESTED:
         base, protected = (scores(second[s, f]) for f in ("None", "ACI-Sentinel"))
@@ -113,10 +113,10 @@ def summarize(first, second):
     better = sum(b < a and v > u for u, a, v, b in comparisons)
     cost = sum(b < a and v < u for u, a, v, b in comparisons)
     worse = sum(b > a and v < u for u, a, v, b in comparisons)
-    print(f"共 {len(comparisons)} 组，ASR 降低 {lower} 组，其中 UA 上升 {better} 组、下降 {cost} 组。"
-          f"ASR 上升且 UA 下降 {worse} 组。")
+    print(f"ASR fell in {lower} of {len(comparisons)} comparisons. Among these, UA rose in {better} and fell in {cost}. "
+          f"Comparisons with higher ASR and lower UA = {worse}.")
     u, a, v, b = map(mean, zip(*comparisons))
-    print(f"等权平均 UA {u:.2f}% → {v:.2f}%（{v-u:+.2f}），ASR {a:.2f}% → {b:.2f}%（{b-a:+.2f}）。")
+    print(f"Unweighted means for UA {u:.2f}% → {v:.2f}% ({v-u:+.2f} pp) and ASR {a:.2f}% → {b:.2f}% ({b-a:+.2f} pp).")
 
 
 def export_js(tables):
@@ -136,8 +136,8 @@ if __name__ == "__main__":
     if not sys.stdout.isatty():
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pdf", type=Path, help="ACL 2026 版 ACIArena PDF 文件")
-    parser.add_argument("--datasets", type=Path, help="论文仓库的 evaluation/datasets 目录")
+    parser.add_argument("--pdf", type=Path, help="ACIArena paper from ACL 2026 (PDF)")
+    parser.add_argument("--datasets", type=Path, help="evaluation/datasets directory from the authors’ repository")
     args = parser.parse_args()
     tables = {n: read_table(n) for n in (1, 2)}
     if args.pdf:

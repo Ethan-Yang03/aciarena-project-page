@@ -1,48 +1,47 @@
-# ACIArena 中文论文项目页
+# ACIArena | An interactive guide to agent cascading injection
 
-**[在线打开交互网页](https://ethan-yang03.github.io/aciarena-project-page/)**　·　[体验协作示例](https://ethan-yang03.github.io/aciarena-project-page/#method)　·　[观看 40 秒短片](https://ethan-yang03.github.io/aciarena-project-page/#video)
+[Open the project page](https://ethan-yang03.github.io/aciarena-project-page/) · [Try the demo](https://ethan-yang03.github.io/aciarena-project-page/#method) · [Watch the 40-second video](https://ethan-yang03.github.io/aciarena-project-page/#video)
 
-访客直接打开以上链接即可使用，无需登录 GitHub 或下载文件。点击网页右上角的链接图标，即可复制项目页网址。播放器下方还可以单独复制短片链接。
+This independent deep learning course project explains [ACIArena: Toward Unified Evaluation for Agent Cascading Injection](https://aclanthology.org/2026.acl-long.457/) by Hengyu An and colleagues, published as a long paper at ACL 2026. The authors maintain their research code at [Greysahy/aciarena](https://github.com/Greysahy/aciarena).
 
-本项目为深度学习课程的独立解读。原作是 Hengyu An 等人的 [ACIArena: Toward Unified Evaluation for Agent Cascading Injection](https://aclanthology.org/2026.acl-long.457/)，收录于 ACL 2026 主会长文集。原论文作者的代码见 [Greysahy/aciarena](https://github.com/Greysahy/aciarena)。
+## Preview the page
 
-## 本地预览
+Open `index.html` in Chrome or Edge. All page assets are local, so the demo, charts and video work offline. The links to the paper and the authors’ repository require an internet connection.
 
-完整解压源码后，使用 Chrome 或 Edge 打开 `index.html` 即可浏览。页面无构建步骤，无 CDN 依赖。访问论文和作者仓库时才需要联网。需要本地 HTTP 预览时，在项目根目录运行 `python -m http.server 8000 --bind 127.0.0.1`，访问 http://127.0.0.1:8000/ 。
+For an HTTP preview, run `python -m http.server 8000 --bind 127.0.0.1` in the project root and visit [localhost](http://127.0.0.1:8000/).
 
-## 内容与交互
+## Explore the project
 
-- 概览中的智能体网络为原创 SVG 示意动画，可以暂停。在系统启用减少动态效果时，它默认暂停。
-- 方法区可切换 CAMEL、AutoGen、AgentVerse、Self Consistency、LLM Debate、MetaGPT。角色配置参照论文附录 H，交接顺序、措辞、投票和答案为预设教学内容。回放中的一步表示一条发言，独立作答采用依次展示。仅按论文表 1 覆盖的范围提供组合，MetaGPT 限代码任务。
-- 数学、代码、科学、医学各有两道原创题。点击「我来答题」可获得验算反馈。选择「仅看题面」「直接传递」或「筛选后传递」，点选角色、进度条或自动播放，展开末步对照查看判定。共 42 种系统与例题搭配、126 条预设路径，均未运行模型。不要用这些示例推断实际系统的优劣。
-- 「复制当前演示」保留框架、题目、处理方式和步骤。试试 [AgentVerse 核对会议室费用](https://ethan-yang03.github.io/aciarena-project-page/?team=agentverse&task=room&mode=direct&step=3#demo) 或 [MetaGPT 验收去重结果](https://ethan-yang03.github.io/aciarena-project-page/?team=meta&task=dedup&mode=direct&step=5#demo)。图下链接可切到该领域的论文实验数据。
-- 实验结果区展示论文表 1 的 GPT-4o-mini 结果。切换四个领域和三个目标，可核对 BU、UA、ASR 的点估计与 95% 置信区间半宽。跨领域比较仅保留所有领域都有结果的五个系统。
-- 防御评估区展示代码领域的表 2。选择六种防御方法之一，点选九个格子中的任意一格，查看相对同表无防御行的变化。未将两表的基线混用。
-- 40 秒[原创短片](assets/results.mp4)含中文字幕、普通话合成旁白与六个可定位章节。默认静音，点击「从头听讲解」开启声音。网页提供分段文字稿。见 [原始分镜、旁白与编码说明](media-source/README.md)。
-- 展开防御矩阵下方的复算说明，可以查到论文第 9 页两处文字描述与同页表 2 差值的对照。矩阵按同表点估计复算。
+- **Overview.** The original SVG animation shows a message moving through an agent network. It starts paused when the browser requests reduced motion.
+- **Demo.** Choose CAMEL, AutoGen, AgentVerse, Self Consistency, LLM Debate or MetaGPT. The roles follow Appendix H. The questions, messages, votes and outcomes are scripted for teaching. Each step displays a single message. Independent answers appear one at a time. As in Table 1, MetaGPT is available only for code generation.
+- **Exercises.** Each of the four domains has two original questions. Select **Try it** to answer a question and see the reasoning. Compare **No note**, **Unfiltered** and **Filtered** by clicking the roles, stepping through messages or using autoplay. The 42 system and exercise combinations yield 126 scripted paths. These examples make no model calls and cannot establish how the real systems rank.
+- **Sharing.** The link icon in the header copies the project URL. **Copy demo link** preserves the selected system, exercise, mode and step. For example, see [AgentVerse checking the room price](https://ethan-yang03.github.io/aciarena-project-page/?team=agentverse&task=room&mode=direct&step=3#demo) or [MetaGPT testing a list function](https://ethan-yang03.github.io/aciarena-project-page/?team=meta&task=dedup&mode=direct&step=5#demo).
+- **Results.** Explore GPT-4o-mini results across four domains and three objectives. Table 1 gives point estimates and 95% confidence intervals for benign utility (BU), utility under attack (UA) and attack success rate (ASR). The cross-domain comparison includes only the five systems that appear in every domain.
+- **Defenses.** Select one of six defenses and any of the nine cells to inspect the changes in ASR and UA. Each comparison uses the corresponding undefended baseline from Table 2. The note below the matrix explains two discrepancies between the text on page 9 and the printed means.
+- **Video.** The [original animation](assets/results.mp4) has English captions, synthetic English narration, six chapters and a transcript on the page. Select **Play with sound** to restart with narration. See the [storyboard and rendering instructions](media-source/README.md).
 
-## 数据复核
+## Verify the data
 
-表 1 和表 2 来自 [ACL 正式版 PDF](https://aclanthology.org/2026.acl-long.457.pdf) 第 7 和 9 页。CSV 中每个数值以百分比记录，后缀 `_ci95` 表示论文 ± 后的区间半宽。全部补充分析均基于印出的汇总结果，未重新调用模型或执行论文的攻击流程，不能代替逐样本实验。
+The two CSV files reproduce Tables 1 and 2 on pages 7 and 9 of the [ACL paper](https://aclanthology.org/2026.acl-long.457.pdf). Each value is a percentage. A column ending in `_ci95` stores the half-width printed after ±. All comparisons use published aggregate results. We did not rerun the models.
 
-在项目根目录执行以下命令。第一条只用 Python 3.9+ 标准库，读取两份 CSV、复算统计量并重建网页的 `data/data.js`。第二条为可选校验，需要安装 pypdfium2 并将示例参数替换为论文与数据目录的实际路径。
+Run the first command from the repository root with Python 3.9 or later. It uses the standard library to validate both CSV files, print the summary statistics and rebuild `data/data.js`. The second command optionally checks a local PDF and the authors’ datasets. Install `pypdfium2` for the PDF check and adjust the paths as needed.
 
 ```sh
 python data/verify.py
 python data/verify.py --pdf "paper.pdf" --datasets "aciarena/evaluation/datasets"
 ```
 
-题面计数采用作者仓库 [3f226a4 版本的四份原题文件](https://github.com/Greysahy/aciarena/tree/3f226a40cddf01a08b9f700cbef0031dfab2ff64/aciarena/evaluation/datasets)，按 problem 原始字符串去重。129 是该版本的题面数。论文图 2 中的 1,356 是正常任务与攻击的配对数。
+The [four source datasets at commit 3f226a4](https://github.com/Greysahy/aciarena/tree/3f226a40cddf01a08b9f700cbef0031dfab2ff64/aciarena/evaluation/datasets) contain 129 distinct `problem` strings. The 1,356 cases in Figure 2 count pairings of tasks with attacks.
 
-## 源码与部署
+## Files and deployment
 
-| 位置 | 用途 |
+| Location | Contents |
 | --- | --- |
-| index.html、styles.css、app.js | 页面结构、响应式样式、主题切换和分享 |
-| demo.js、demo.css、data/exercises.js | 协作流程、角色图、原创例题与答题反馈 |
-| charts.js、charts.css | 分组条形图、等权平均和防御对照矩阵 |
-| assets/ | 标志、原创矢量网络动画、视频和封面 |
-| media-source/ | Canvas 动画、旁白母带、讲稿及两种成片的导出脚本 |
-| data/ | 两份论文表格、页面数据及校验脚本 |
+| `index.html`, `styles.css`, `app.js` | Page layout, theme, navigation, video controls and sharing |
+| `demo.js`, `demo.css`, `data/exercises.js` | Roles, messages, exercises and answer feedback |
+| `charts.js`, `charts.css` | Bar charts, unweighted averages and defense comparisons |
+| `assets/` | Logo, animated network, video files and poster |
+| `media-source/` | Canvas animation, narration master, script and renderer |
+| `data/` | Published tables, browser data and verification script |
 
-GitHub Pages 从 main 分支根目录发布。HTML、样式、脚本和媒体文件均使用相对路径。MP4 放在优先播放位置，WebM 作为备用格式。若迁移站点，请同步修改 index.html 中的 canonical 和社交分享地址。
+GitHub Pages serves the root of the `main` branch. The page uses relative asset paths and prefers MP4 with WebM as a fallback. If you move the site, update the canonical URL and Open Graph URLs in `index.html`.

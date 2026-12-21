@@ -23,7 +23,8 @@
 #facts{margin-block:4px}
 #annotation{font-size:13px;color:var(--muted)}
 #annotation.raw{color:var(--orange)}
-#annotation b{font-weight:600}
+#annotation b,.received strong{display:inline-block;margin-right:.4em;padding:0 .45em;border-radius:4px;font-weight:600;background:var(--pale);color:var(--blue)}
+#annotation.raw b{background:var(--tint);color:var(--orange)}
 #try-task{margin-left:auto;flex:none;font-size:13px;color:var(--blue);font-weight:600;border:1px solid var(--line);background:var(--surface);padding:4px 11px;border-radius:8px}
 #try-task:hover,#answers button:hover{border-color:var(--blue)}
 #challenge{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
@@ -49,7 +50,7 @@
  #wires .live path:first-child{stroke-dasharray:5 8;animation:wire 1.4s infinite linear}
 }
 #flow button{width:46px;height:46px;border-radius:50%;position:absolute;transform:translate(-50%,-50%);font-size:20px;background:var(--surface);border:1.6px solid var(--wire);display:grid;place-items:center;color:var(--muted);box-shadow:0 4px 10px #45578e13}
-#flow button span{position:absolute;top:calc(100% + 4px);font-size:13px;font-weight:600;padding:0 4px;white-space:nowrap;background:var(--soft);border-radius:5px;line-height:1.5;color:var(--text)}
+#flow button span{position:absolute;top:calc(100% + 4px);font-size:13px;font-weight:600;padding:0 4px;width:max-content;max-width:114px;text-align:center;text-wrap:balance;background:var(--soft);border-radius:5px;line-height:1.5;color:var(--text)}
 #flow button.visited,#flow button:hover{color:var(--blue);border-color:currentColor}
 #flow button.flagged{color:var(--orange)}
 #flow button[aria-pressed=true]{color:white;border-color:transparent;background:#4056eb;box-shadow:0 0 0 6px #6b7df128,0 3px 11px #4056eb47}
@@ -59,12 +60,12 @@
 #team-description{font-size:13px;color:var(--text);text-align:center;line-height:1.7;text-wrap:balance;max-width:96%;background:color-mix(in srgb,var(--soft) 80%,transparent);padding:2px 5px}
 .trace{display:flex;flex-direction:column;padding:20px 24px;min-height:289px}
 #step-text{flex:1;font-size:15px}
-.speaker{margin-bottom:10px}
+.speaker{margin-bottom:10px;flex-wrap:wrap}
+.speaker span{white-space:nowrap}
 .speaker b{font-size:18px}
 .speaker span{margin-left:auto;font-size:13px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
 #step-text p{line-height:1.67;overflow-wrap:anywhere}
 #step-text .received{font-size:13px;color:var(--muted);margin-bottom:6px}
-.received strong{color:var(--blue)}
 .verdict{margin-top:8px}
 #timeline{display:flex;margin:4px 0 6px;gap:5px}
 #timeline button{flex:1;padding:12px 0}
@@ -81,7 +82,7 @@
 #compare summary{font-size:14px;display:list-item;width:fit-content}
 #outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0 20px}
 #outcomes button{text-align:left;padding:15px;display:flex;flex-direction:column;gap:7px}
-#outcomes span{justify-content:space-between;width:100%;font-size:13px;font-weight:600;color:var(--muted)}
+#outcomes span{flex-wrap:wrap;justify-content:space-between;width:100%;font-size:13px;font-weight:600;color:var(--muted)}
 #outcomes p{font-size:14px;line-height:1.6}
 #outcomes small{margin-top:auto;color:var(--blue);font-weight:600}
 .demo-foot{font-size:13px;color:var(--muted)}
@@ -92,7 +93,7 @@
  #systems button{font-size:14px}
  .trace{padding:18px}
  #flow button{width:39px;height:39px;font-size:18px}
- #flow button span{font-size:12px}
+ #flow button span{font-size:12px;max-width:96px}
  .step-buttons{gap:5px}
  .step-buttons .btn{padding:0 10px}
  .map{padding:7px 6px 12px}
@@ -120,7 +121,11 @@
  .case-head{margin:12px 0;padding:12px}
  .case-head>div{font-size:15px;gap:6px;flex-wrap:wrap}
  .case-head i{display:none}
- #goal{flex:1}
+ #goal{flex-basis:100%}
+ .case-head{display:flex;flex-direction:column}
+ .case-head>div{display:contents}
+ #try-task{order:1;margin:9px 0 0;align-self:flex-start}
+ #challenge{order:2}
  #try-task{font-size:12px;padding:4px 7px}
  #answers button{padding:6px 10px;font-size:13px}
  .case-head p{margin-left:0}
@@ -135,14 +140,14 @@
 @media(max-width:540px){
  #demo{padding:14px 11px}
  #systems{margin:13px 0;gap:6px}
- #systems button{line-height:1.35;font-size:clamp(11.5px,3.3vw,14px);grid-template-rows:24px auto 18px;padding:6px 3px;border-radius:10px}
- #systems button span{font-size:11px}
+ #systems button{line-height:1.35;font-size:clamp(11.5px,3.3vw,14px);grid-template-rows:24px 2.75em auto;padding:6px 3px;border-radius:10px}
+ #systems button span{font-size:11px;line-height:1.35;text-wrap:balance}
  .mini-map{height:23px}
  #share-demo{font-size:12px}
  #demo h3{font-size:17px}
  #flow button{width:36px;height:36px;font-size:16px}
- #flow button span{font-size:11px;padding:0 2px}
- #flow{height:169px}
+ #flow button span{font-size:11px;padding:0 2px;max-width:23vw;line-height:1.2}
+ #flow{height:184px}
  #team-title{width:100%;justify-content:space-between}
  #annotation,.case-head p{font-size:13px}
  .step-buttons .btn{padding:0 9px;font-size:13px;gap:5px}
@@ -157,7 +162,7 @@
  .step-buttons .iconbtn{width:29px}
  .step-buttons .btn{padding:0 7px;font-size:12px}
  .trace{padding:11px;min-height:305px}
- #systems button span{font-size:10px}
+ #systems button span{font-size:10px;max-width:76px}
  #systems button b{font-size:11px}
  #demo h3{font-size:15px}
  #share-demo{font-size:11px}
