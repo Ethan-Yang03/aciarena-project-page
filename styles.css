@@ -132,6 +132,10 @@ video{display:block;aspect-ratio:16 / 9;width:100%;background:#eef2ff;border-rad
 .film-links{display:flex;gap:9px 20px;align-items:center;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}
 #listen{margin-right:auto;background:var(--blue);color:var(--surface);border-radius:9px;padding:7px 13px}
 #listen:hover{background:var(--ink);text-decoration:none}
+#film-summary{display:none}
+@media(max-width:1050px){
+ #film-summary{display:block;min-height:3.2em;margin-top:10px;color:var(--text);font-size:14px;line-height:1.6;font-variant-numeric:tabular-nums}
+}
 .film-links>*{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--blue);font-weight:600}
 .film-links>*:hover{text-decoration:underline}
 #share-status{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:15;padding:11px 22px;border-radius:12px;background:var(--ink);color:var(--surface);font-weight:600;white-space:nowrap;box-shadow:var(--shadow)}

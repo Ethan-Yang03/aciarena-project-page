@@ -91,6 +91,8 @@ if(location.hash==='#video'){
 const chapterButtons=[...document.querySelectorAll('[data-time]')];
 function highlightChapter(){
   const current=chapterButtons.filter(b=>Number(b.dataset.time)<=movie.currentTime).pop();
+  if(!current || current.hasAttribute('aria-current'))return;
+  $('#film-summary').textContent=current.dataset.summary;
   chapterButtons.forEach(b=>{
     if(b===current)b.setAttribute('aria-current','time');
     else b.removeAttribute('aria-current');

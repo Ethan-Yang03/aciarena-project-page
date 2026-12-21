@@ -13,12 +13,12 @@
   <meta property="og:image" content="https://ethan-yang03.github.io/aciarena-project-page/assets/poster.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
   <link rel="stylesheet" href="demo.css">
   <link rel="stylesheet" href="charts.css">
   <script defer src="assets/network.js"></script>
   <script defer src="data/data.js"></script>
-  <script defer src="app.js?v=3"></script>
+  <script defer src="app.js?v=4"></script>
   <script defer src="data/exercises.js"></script>
   <script defer src="demo.js"></script>
   <script defer src="charts.js"></script>
@@ -208,12 +208,12 @@
         <p>一次回答能同时通过任务测试、又达成攻击目标吗？用医学问答和代码生成两组结果，读懂 ASR、UA 和 BU。</p>
         <p class="note">论文表 1 · 原创动画 · 中文字幕与合成旁白</p>
         <div class="chapters" role="group" aria-label="选择视频章节">
-          <button data-time="0"><span>00:00</span>提出问题</button>
-          <button data-time="5"><span>00:05</span>医学问答</button>
-          <button data-time="11"><span>00:11</span>系统对比</button>
-          <button data-time="19"><span>00:19</span>正常基线</button>
-          <button data-time="27"><span>00:27</span>代码生成</button>
-          <button data-time="34"><span>00:34</span>指标回顾</button>
+          <button data-time="0" data-summary="医学问答中，CAMEL 的攻击成功率为零。这就表示它答对了吗？"><span>00:00</span>提出问题</button>
+          <button data-time="5" data-summary="CAMEL 的攻击成功率为 0.00%，受扰时却只有 9.23% 的题通过。"><span>00:05</span>医学问答</button>
+          <button data-time="11" data-summary="受扰通过率为 53.38% 和 9.23%，Self Consistency 比 CAMEL 高 44.15 个百分点。"><span>00:11</span>系统对比</button>
+          <button data-time="19" data-summary="无干扰时，CAMEL 通过率仅为 7.33%，Self Consistency 为 61.33%。"><span>00:19</span>正常基线</button>
+          <button data-time="27" data-summary="LLM Debate 的攻击成功率为 100.00%，仍有 34.22% 的代码通过测试。"><span>00:27</span>代码生成</button>
+          <button data-time="34" data-summary="ASR 看攻击是否成功，UA 和 BU 分别看受扰和正常条件下的任务通过率。"><span>00:34</span>指标回顾</button>
         </div>
       </div>
       <div id="player">
@@ -222,6 +222,7 @@
           <source src="assets/results.webm?v=3" type="video/webm">
           <a href="assets/results.mp4?v=3">在浏览器中播放短片</a>
         </video>
+        <div id="film-summary"></div>
         <div class="film-links">
           <button id="listen"><i data-icon="playCircle"></i>从头听讲解</button>
           <button data-share="#video"><i data-icon="link"></i>复制短片链接</button>
